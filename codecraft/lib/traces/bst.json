@@ -1,0 +1,2546 @@
+{
+ "version": 1,
+ "file_name": "bst.c",
+ "source": "#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *left, *right;\n} Node;\n\nNode *insert(Node *root, int value) {\n    if (root == NULL) {\n        Node *n = malloc(sizeof(Node));\n        n->data = value;\n        n->left = n->right = NULL;\n        return n;\n    }\n    if (value < root->data) root->left = insert(root->left, value);\n    else root->right = insert(root->right, value);\n    return root;\n}\n\nint main(void) {\n    Node *root = NULL;\n    int keys[5] = {50, 30, 70, 20, 40};\n    for (int i = 0; i < 5; i++)\n        root = insert(root, keys[i]);\n    return 0;\n}",
+ "steps": [
+  {
+   "line": 20,
+   "title": "Enter main",
+   "detail": "main starts. root will hold the address of the top of the tree.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "title": "Start with an empty tree",
+   "detail": "An empty BST is just a NULL root pointer.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "root = NULL",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "title": "Insert 50",
+   "detail": "main calls insert(root, 50). The new key walks down from the root, going left when it is smaller and right when it is larger.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "insert(NULL, 50)",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "title": "New node 50",
+   "detail": "insert reached a NULL spot, so malloc creates a node at 0x8000 holding 50 with no children.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "50",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "n = 0x8000",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "title": "50 becomes the root",
+   "detail": "The tree was empty, so main stores 0x8000 in root.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "root = 0x8000",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "title": "Insert 30",
+   "detail": "main calls insert(root, 30). The new key walks down from the root, going left when it is smaller and right when it is larger.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "30",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "hint": "insert(0x8000, 30)",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "title": "30 < 50: go left",
+   "detail": "30 is smaller than 50, so insert recurses into the left subtree of 0x8000.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "30",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "go left",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "title": "New node 30",
+   "detail": "insert reached a NULL spot, so malloc creates a node at 0x8020 holding 30 with no children.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "30",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "n = 0x8020",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "title": "Attach 30 as left child",
+   "detail": "The returned address is stored in 0x8000->left. The node at 0x8020 is now part of the tree.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "30",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "root->left = 0x8020",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "title": "Insert 70",
+   "detail": "main calls insert(root, 70). The new key walks down from the root, going left when it is smaller and right when it is larger.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "70",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "hint": "insert(0x8000, 70)",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "title": "70 > 50: go right",
+   "detail": "70 is larger than 50, so insert recurses into the right subtree of 0x8000.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "70",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "go right",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "title": "New node 70",
+   "detail": "insert reached a NULL spot, so malloc creates a node at 0x8040 holding 70 with no children.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "70",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "n = 0x8040",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "title": "Attach 70 as right child",
+   "detail": "The returned address is stored in 0x8000->right. The node at 0x8040 is now part of the tree.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "70",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "root->right = 0x8040",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "title": "Insert 20",
+   "detail": "main calls insert(root, 20). The new key walks down from the root, going left when it is smaller and right when it is larger.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "hint": "insert(0x8000, 20)",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "title": "20 < 50: go left",
+   "detail": "20 is smaller than 50, so insert recurses into the left subtree of 0x8000.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "go left",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "title": "20 < 30: go left",
+   "detail": "20 is smaller than 30, so insert recurses into the left subtree of 0x8020.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "go left",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "title": "New node 20",
+   "detail": "insert reached a NULL spot, so malloc creates a node at 0x8060 holding 20 with no children.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8060",
+   "hint": "n = 0x8060",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "title": "Attach 20 as left child",
+   "detail": "The returned address is stored in 0x8020->left. The node at 0x8060 is now part of the tree.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8060",
+   "hint": "root->left = 0x8060",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "title": "Insert 40",
+   "detail": "main calls insert(root, 40). The new key walks down from the root, going left when it is smaller and right when it is larger.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "40",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "hint": "insert(0x8000, 40)",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "title": "40 < 50: go left",
+   "detail": "40 is smaller than 50, so insert recurses into the left subtree of 0x8000.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "40",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "go left",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "title": "40 > 30: go right",
+   "detail": "40 is larger than 30, so insert recurses into the right subtree of 0x8020.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "40",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "go right",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "title": "New node 40",
+   "detail": "insert reached a NULL spot, so malloc creates a node at 0x8080 holding 40 with no children.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "40",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8080",
+     "data": "40",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8080",
+   "hint": "n = 0x8080",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "title": "Attach 40 as right child",
+   "detail": "The returned address is stored in 0x8020->right. The node at 0x8080 is now part of the tree.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    },
+    {
+     "fn": "insert",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "40",
+       "addr": "0x7ffd04"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "0x8080"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8080",
+     "data": "40",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "active": "0x8080",
+   "hint": "root->right = 0x8080",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "title": "Return from main",
+   "detail": "In-order traversal of this tree visits 20, 30, 40, 50, 70: a BST keeps its keys sorted.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "root",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd48"
+      },
+      {
+       "name": "keys",
+       "type": "int[5]",
+       "value": "{50, 30, 70, 20, 40}",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "5",
+       "addr": "0x7ffd2c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "50",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8020"
+      },
+      {
+       "field": "right",
+       "target": "0x8040"
+      }
+     ]
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "0x8060"
+      },
+      {
+       "field": "right",
+       "target": "0x8080"
+      }
+     ]
+    },
+    {
+     "addr": "0x8040",
+     "data": "70",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8060",
+     "data": "20",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    },
+    {
+     "addr": "0x8080",
+     "data": "40",
+     "next": "",
+     "links": [
+      {
+       "field": "left",
+       "target": "NULL"
+      },
+      {
+       "field": "right",
+       "target": "NULL"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "hint": "return 0",
+   "arrays": [
+    {
+     "name": "keys",
+     "addr": "0x7ffd30",
+     "values": [
+      "50",
+      "30",
+      "70",
+      "20",
+      "40"
+     ],
+     "cursors": []
+    }
+   ]
+  }
+ ]
+}

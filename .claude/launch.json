@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "codecraft-3100",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d D:\\codecraft2\\codecraft && npx next dev -p 3100"],
+      "port": 3100
+    }
+  ]
+}

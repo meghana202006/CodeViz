@@ -1,0 +1,989 @@
+{
+ "version": 1,
+ "file_name": "delete.c",
+ "source": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\nNode *make(int value, Node *next) {\n    Node *n = malloc(sizeof(Node));\n    n->data = value;\n    n->next = next;\n    return n;\n}\n\nint main(void) {\n    Node *head = make(10, make(20, make(30, make(40, NULL))));\n    Node *prev = head;\n    Node *curr = head->next;\n    while (curr != NULL && curr->data != 30) {\n        prev = curr;\n        curr = curr->next;\n    }\n    prev->next = curr->next;\n    free(curr);\n    curr = NULL;\n    for (Node *p = head; p != NULL; p = p->next)\n        printf(\"%d \", p->data);\n    printf(\"\\n\");\n    return 0;\n}",
+ "steps": [
+  {
+   "line": 17,
+   "title": "Build the list",
+   "detail": "Four nodes are created inside-out: make(40) first, then 30, 20 and 10. head points at the front: 10 → 20 → 30 → 40.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "?",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "?",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "head = 0x8060"
+  },
+  {
+   "line": 18,
+   "title": "prev starts at head",
+   "detail": "prev will trail one node behind curr, because deleting a node means rewiring the node *before* it.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "?",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "prev = 0x8060"
+  },
+  {
+   "line": 19,
+   "title": "curr starts one ahead",
+   "detail": "curr points at the node we are testing. It begins at the second node.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "curr = 0x8040"
+  },
+  {
+   "line": 20,
+   "title": "Is curr the node to delete?",
+   "detail": "curr->data is 20, not 30, so the search continues.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "20 != 30"
+  },
+  {
+   "line": 21,
+   "title": "prev catches up",
+   "detail": "prev moves to the node curr is on.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "prev = 0x8040"
+  },
+  {
+   "line": 22,
+   "title": "curr steps forward",
+   "detail": "curr follows the next arrow to node 30.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "curr = 0x8020"
+  },
+  {
+   "line": 20,
+   "title": "Found it",
+   "detail": "curr->data is 30, so the loop stops with prev on 20 and curr on 30.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8020"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "30 == 30"
+  },
+  {
+   "line": 24,
+   "title": "Bypass the node",
+   "detail": "prev->next skips over curr: node 20 now points straight at 40. Nothing in the list reaches 30 any more.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "30",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "prev->next = 0x8000"
+  },
+  {
+   "line": 25,
+   "title": "Free the bypassed node",
+   "detail": "free gives 30's memory back. curr still holds the old address, which is now a dangling pointer.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "free(0x8020)"
+  },
+  {
+   "line": 26,
+   "title": "Clear the dangling pointer",
+   "detail": "Setting curr to NULL makes it impossible to use the freed address by accident.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "hint": "curr = NULL"
+  },
+  {
+   "line": 27,
+   "title": "p = 10",
+   "detail": "p walks the list from head, following each next arrow.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "active": "0x8060",
+   "hint": "p = 0x8060"
+  },
+  {
+   "line": 28,
+   "title": "Print 10",
+   "detail": "printf writes p->data.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [
+    "10 "
+   ],
+   "active": "0x8060",
+   "hint": "prints 10"
+  },
+  {
+   "line": 27,
+   "title": "p = 20",
+   "detail": "p walks the list from head, following each next arrow.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "p = 0x8040"
+  },
+  {
+   "line": 28,
+   "title": "Print 20",
+   "detail": "printf writes p->data.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [
+    "10 20 "
+   ],
+   "active": "0x8040",
+   "hint": "prints 20"
+  },
+  {
+   "line": 27,
+   "title": "p = 40",
+   "detail": "p walks the list from head, following each next arrow.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "p = 0x8000"
+  },
+  {
+   "line": 28,
+   "title": "Print 40",
+   "detail": "printf writes p->data.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [
+    "10 20 40 "
+   ],
+   "active": "0x8000",
+   "hint": "prints 40"
+  },
+  {
+   "line": 27,
+   "title": "p reaches NULL",
+   "detail": "40's next is NULL, so the walk ends. The list is now 10 → 20 → 40.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      },
+      {
+       "name": "p",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd28"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [
+    "10 20 40 "
+   ]
+  },
+  {
+   "line": 30,
+   "title": "Return from main",
+   "detail": "Node 30 was removed with one pointer change and one free.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8060",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "prev",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd38"
+      },
+      {
+       "name": "curr",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd30"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "40",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8040",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8060",
+     "data": "10",
+     "next": "0x8040"
+    }
+   ],
+   "out": [
+    "10 20 40"
+   ],
+   "hint": "return 0"
+  }
+ ]
+}

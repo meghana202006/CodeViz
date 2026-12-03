@@ -1,0 +1,998 @@
+{
+ "version": 1,
+ "file_name": "list.c",
+ "source": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\nNode *push_front(Node *head, int value) {\n    Node *n = malloc(sizeof(Node));\n    n->data = value;\n    n->next = head;\n    return n;\n}\n\nint main(void) {\n    Node *head = NULL;\n    for (int i = 1; i <= 3; i++) {\n        head = push_front(head, i * 10);\n    }\n    printf(\"head = %d\\n\", head->data);\n    printf(\"second = %d\\n\", head->next->data);\n    return 0;\n}",
+ "steps": [
+  {
+   "line": 16,
+   "title": "Enter main",
+   "detail": "Execution starts in main. A stack frame is created with room for head and i, but neither holds a value yet.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "?",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": []
+  },
+  {
+   "line": 17,
+   "title": "Start with an empty list",
+   "detail": "head is set to NULL. A list with no nodes is represented by a NULL head pointer.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "head = NULL"
+  },
+  {
+   "line": 18,
+   "title": "Begin the loop",
+   "detail": "The loop counter i is set to 1. The loop will insert three values: 10, 20 and 30.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "i = 1"
+  },
+  {
+   "line": 19,
+   "title": "Call push_front",
+   "detail": "main calls push_front(head, 10). A new stack frame holds the copies of head and value, plus a local pointer n.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "10",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "?",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "push_front(NULL, 10)"
+  },
+  {
+   "line": 10,
+   "title": "Allocate a node",
+   "detail": "malloc reserves a block on the heap at 0x8000 and n points to it. The data and next fields are uninitialized until the next lines run.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "10",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "?",
+     "next": "?"
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "n = 0x8000"
+  },
+  {
+   "line": 11,
+   "title": "Store the value",
+   "detail": "n->data is written through the pointer. The heap block now holds 10 in its first field.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "10",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "?"
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "n->data = 10"
+  },
+  {
+   "line": 12,
+   "title": "Link to the old head",
+   "detail": "n->next receives the old head. Since the list was empty, this node points to NULL and becomes the tail.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "10",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "n->next = NULL"
+  },
+  {
+   "line": 13,
+   "title": "Return the new node",
+   "detail": "push_front hands the address 0x8000 back to main. Its stack frame is about to disappear, but the heap block stays.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "NULL",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "10",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    }
+   ],
+   "out": [],
+   "hint": "returns 0x8000"
+  },
+  {
+   "line": 19,
+   "title": "Move head to the new node",
+   "detail": "The returned address is assigned to head. The list now has one node and head points at it.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    }
+   ],
+   "out": [],
+   "active": "0x8000",
+   "hint": "head = 0x8000"
+  },
+  {
+   "line": 18,
+   "title": "Next iteration",
+   "detail": "i becomes 2. The loop condition i <= 3 is still true.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    }
+   ],
+   "out": [],
+   "hint": "i = 2"
+  },
+  {
+   "line": 19,
+   "title": "Call push_front",
+   "detail": "push_front(0x8000, 20) is called. The current head is passed in so the new node can point at it.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "?",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    }
+   ],
+   "out": [],
+   "hint": "push_front(0x8000, 20)"
+  },
+  {
+   "line": 10,
+   "title": "Allocate a node",
+   "detail": "A second block is allocated at 0x8020. Nothing points to it from the list yet.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "?",
+     "next": "?"
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "n = 0x8020"
+  },
+  {
+   "line": 12,
+   "title": "Store and link",
+   "detail": "The new node stores 20 and points at the old head, 0x8000. (This mock trace folds lines 11 and 12 into one step.)",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "n->next = 0x8000"
+  },
+  {
+   "line": 13,
+   "title": "Return the new node",
+   "detail": "The address 0x8020 is returned to main.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8000",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "20",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    }
+   ],
+   "out": [],
+   "hint": "returns 0x8020"
+  },
+  {
+   "line": 19,
+   "title": "Move head to the new node",
+   "detail": "head now points at 0x8020, so the list reads 20, then 10.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    }
+   ],
+   "out": [],
+   "active": "0x8020",
+   "hint": "head = 0x8020"
+  },
+  {
+   "line": 18,
+   "title": "Next iteration",
+   "detail": "i becomes 3, the last pass through the loop.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    }
+   ],
+   "out": [],
+   "hint": "i = 3"
+  },
+  {
+   "line": 12,
+   "title": "Allocate, store and link",
+   "detail": "push_front(0x8020, 30) allocates a block at 0x8040, stores 30, and points it at 0x8020. (Lines 10 to 12 are folded together in this mock trace.)",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    },
+    {
+     "fn": "push_front",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8020",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "value",
+       "type": "int",
+       "value": "30",
+       "addr": "0x7ffd14"
+      },
+      {
+       "name": "n",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd08"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "30",
+     "next": "0x8020"
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "n = 0x8040"
+  },
+  {
+   "line": 19,
+   "title": "Move head to the new node",
+   "detail": "head points at 0x8040. The list is now 30, 20, 10.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "30",
+     "next": "0x8020"
+    }
+   ],
+   "out": [],
+   "active": "0x8040",
+   "hint": "head = 0x8040"
+  },
+  {
+   "line": 21,
+   "title": "Print the first value",
+   "detail": "printf reads head->data through the pointer and writes it to stdout.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "30",
+     "next": "0x8020"
+    }
+   ],
+   "out": [
+    "head = 30"
+   ],
+   "hint": "prints 30"
+  },
+  {
+   "line": 22,
+   "title": "Print the second value",
+   "detail": "head->next is 0x8020, so head->next->data follows one more arrow and reads 20.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "30",
+     "next": "0x8020"
+    }
+   ],
+   "out": [
+    "head = 30",
+    "second = 20"
+   ],
+   "active": "0x8020",
+   "hint": "prints 20"
+  },
+  {
+   "line": 23,
+   "title": "Return from main",
+   "detail": "main returns 0. The three nodes were never freed, so this program leaks them. Walk the list and free each node to fix that.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "head",
+       "type": "Node *",
+       "value": "0x8040",
+       "addr": "0x7ffd40"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd3c"
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "addr": "0x8000",
+     "data": "10",
+     "next": "NULL"
+    },
+    {
+     "addr": "0x8020",
+     "data": "20",
+     "next": "0x8000"
+    },
+    {
+     "addr": "0x8040",
+     "data": "30",
+     "next": "0x8020"
+    }
+   ],
+   "out": [
+    "head = 30",
+    "second = 20"
+   ],
+   "hint": "return 0"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { height: 100%; background: #0d0f12; }
+body { @apply font-sans text-ink antialiased; overflow: hidden; }
+
+* { scrollbar-width: thin; scrollbar-color: #2f3643 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a303b; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #3a4252; background-clip: content-box; border: 2px solid transparent; }
+
+:focus-visible { outline: 2px solid rgba(245, 158, 11, 0.7); outline-offset: 1px; }
+::selection { background: rgba(245, 158, 11, 0.28); }
+
+/* Editor diagnostics */
+.squiggle-error { text-decoration: underline wavy #f0616d; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.squiggle-warning { text-decoration: underline wavy #e8b34a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.monaco-editor .cc-exec-line { background: rgba(245, 158, 11, 0.09); box-shadow: inset 2px 0 0 #f59e0b; }
+.monaco-editor .cc-play-glyph { background: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f59e0b' d='M8 5v14l11-7z'/%3E%3C/svg%3E"); }
+.monaco-editor .cc-breakpoint-glyph { background: radial-gradient(circle, #f0616d 4px, transparent 4.5px); }
+.monaco-editor .cc-inline-hint { color: rgba(245, 158, 11, 0.8); font-style: italic; font-family: var(--font-inter), system-ui, sans-serif; margin-left: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,924 @@
+{
+ "version": 1,
+ "file_name": "array.c",
+ "source": "#include <stdio.h>\n\nint main(void) {\n    int a[6] = {12, 7, 31, 4, 19, 8};\n    int target = 4;\n    int found = -1;\n    for (int i = 0; i < 6; i++) {\n        if (a[i] == target) {\n            found = i;\n            break;\n        }\n    }\n    printf(\"found at %d\\n\", found);\n    return 0;\n}",
+ "steps": [
+  {
+   "line": 3,
+   "title": "Enter main",
+   "detail": "main gets a stack frame. The array a and the other locals are reserved but not yet filled.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{?, ?, ?, ?, ?, ?}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "title": "Fill the array",
+   "detail": "The initializer stores six ints side by side in memory, starting at 0x7ffd20. Each element is 4 bytes after the previous one.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "a = {12, 7, 31, 4, 19, 8}",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "title": "Choose the target",
+   "detail": "We are searching for the value 4.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "target = 4",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "title": "Nothing found yet",
+   "detail": "found starts at -1, a value that can never be a valid index.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "?",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "found = -1",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "title": "i = 0",
+   "detail": "The loop starts with i = 0, the first element.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "i = 0",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "title": "Compare a[0] with target",
+   "detail": "a[0] is 12, not 4, so the loop moves on.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "0",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "12 == 4 is false",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "title": "i = 1",
+   "detail": "The loop index i moves to 1. The cursor under the array shows which element is checked next.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "i = 1",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "title": "Compare a[1] with target",
+   "detail": "a[1] is 7, not 4, so the loop moves on.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "1",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "7 == 4 is false",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "title": "i = 2",
+   "detail": "The loop index i moves to 2. The cursor under the array shows which element is checked next.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "i = 2",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "title": "Compare a[2] with target",
+   "detail": "a[2] is 31, not 4, so the loop moves on.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "2",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "31 == 4 is false",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "title": "i = 3",
+   "detail": "The loop index i moves to 3. The cursor under the array shows which element is checked next.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "i = 3",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "title": "Compare a[3] with target",
+   "detail": "a[3] is 4. The condition is true.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "-1",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "4 == 4 is true",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "title": "Remember the index",
+   "detail": "found becomes 3, the position of the match.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "found = 3",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "title": "Stop searching",
+   "detail": "break leaves the loop early. The remaining elements are never checked.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [],
+   "hint": "break",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": [
+      {
+       "name": "i",
+       "index": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "title": "Print the result",
+   "detail": "printf writes the index of the match.",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [
+    "found at 3"
+   ],
+   "hint": "prints 3",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": []
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "title": "Return from main",
+   "detail": "Linear search checked 4 of 6 elements. In the worst case it checks all of them, so it is O(n).",
+   "frames": [
+    {
+     "fn": "main",
+     "vars": [
+      {
+       "name": "a",
+       "type": "int[6]",
+       "value": "{12, 7, 31, 4, 19, 8}",
+       "addr": "0x7ffd20"
+      },
+      {
+       "name": "target",
+       "type": "int",
+       "value": "4",
+       "addr": "0x7ffd1c"
+      },
+      {
+       "name": "found",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd18"
+      },
+      {
+       "name": "i",
+       "type": "int",
+       "value": "3",
+       "addr": "0x7ffd14"
+      }
+     ]
+    }
+   ],
+   "heap": [],
+   "out": [
+    "found at 3"
+   ],
+   "hint": "return 0",
+   "arrays": [
+    {
+     "name": "a",
+     "addr": "0x7ffd20",
+     "values": [
+      "12",
+      "7",
+      "31",
+      "4",
+      "19",
+      "8"
+     ],
+     "cursors": []
+    }
+   ]
+  }
+ ]
+}
