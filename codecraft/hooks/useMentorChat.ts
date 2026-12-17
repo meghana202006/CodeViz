@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MENTOR_SEED, MENTOR_TOPICS } from '@/lib/mock-data';
 import type { TraceFrame } from '@/lib/trace';
-import type { ChatMessage, Step } from '@/lib/types';
+import type { ChatMessage, SelectionRange, Step } from '@/lib/types';
 import { describeChanges, summarizeMemory } from '@/src/utils/stepFacts';
 
 /** What the mentor knows about the screen right now. */
@@ -14,6 +14,8 @@ export type MentorContext = {
   frame?: TraceFrame;
   previousFrame?: TraceFrame;
   structures?: string[];
+  selectionRange?: SelectionRange | null;
+  passInfo?: { passIndex: number; totalPasses: number; stepInPass: number; passStepCount: number };
 };
 
 function offlineReply(question: string, context: MentorContext): string {
@@ -25,13 +27,14 @@ function offlineReply(question: string, context: MentorContext): string {
 }
 
 async function askGemini(question: string, context: MentorContext, history: ChatMessage[]): Promise<string | null> {
-  const { step, index, total, code = '', frame, previousFrame, structures = [] } = context;
+  const { step, index, total, code = '', frame, previousFrame, structures = [], selectionRange, passInfo } = context;
   const response = await fetch('/api/mentor', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       question,
       code,
+      ...(selectionRange ? { selectionRange, selectedText: selectionRange.selectedText, passInfo } : {}),
       history: history.slice(-10).map((message) => ({ role: message.role, text: message.text })),
       context: {
         position: `step ${index} of ${total}`,
@@ -44,6 +47,7 @@ async function askGemini(question: string, context: MentorContext, history: Chat
         memory: summarizeMemory(frame),
         stdout: step.out.join('\n').slice(-400),
         error: step.err ?? '',
+        ubWarning: frame?.ub_warning ?? '',
       },
     }),
   }).catch(() => null);

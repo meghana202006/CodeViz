@@ -7,7 +7,10 @@
 export type TraceEvent =
   | 'call' | 'return' | 'declare' | 'assign' | 'alloc' | 'free' | 'branch' | 'loop' | 'io' | 'fault';
 
-export type FrameField = { name: string; value: string; pointer: boolean; address: string };
+/** Whether a variable or slot holds a written value: "?" bytes are uninitialized; a freed block's slots are freed. */
+export type InitState = 'initialized' | 'uninitialized' | 'freed';
+
+export type FrameField = { name: string; value: string; pointer: boolean; address: string; init_state?: InitState };
 
 export type FrameNode = {
   id: string;
@@ -17,7 +20,11 @@ export type FrameNode = {
   /** Variable name for stack/global aggregates (arrays, structs). */
   label?: string;
   size?: number;
+  /** Arrays owned by a struct with a count (`mh->size`): cells [0, used) are in use, the rest are stale. */
+  used?: number;
   fields: FrameField[];
+  /** True when outside the active selection's 1-hop dependency closure. */
+  dimmed?: boolean;
 };
 
 export type FrameEdge = { from: string; field: string; to: string | null };
@@ -30,6 +37,9 @@ export type StackVar = {
   type: string;
   address: string;
   value: string;
+  init_state?: InitState;
+  /** True when not referenced in the active selection. */
+  dimmed?: boolean;
 };
 
 export type IndexCursor = { name: string; array: string; index: number };
@@ -48,6 +58,8 @@ export type TraceFrame = {
   /** On a `return` frame: the value the returning call hands back (e.g. "3", "0x8000"). */
   return_value?: string;
   issue?: { kind: string; line: number };
+  /** Non-fatal undefined behaviour on this line, e.g. "Reading uninitialized variable 'total'". */
+  ub_warning?: string;
   annotation?: { title: string; explanation: string };
 };
 
@@ -84,6 +96,7 @@ export function parseFrames(raw: unknown): TraceFrame[] | null {
       checkpoint_tag: typeof item.checkpoint_tag === 'string' ? item.checkpoint_tag : undefined,
       return_value: typeof item.return_value === 'string' ? item.return_value : undefined,
       issue: isObject(item.issue) ? (item.issue as TraceFrame['issue']) : undefined,
+      ub_warning: typeof item.ub_warning === 'string' && item.ub_warning ? item.ub_warning : undefined,
       annotation: isObject(item.annotation) ? (item.annotation as TraceFrame['annotation']) : undefined,
     });
   }

@@ -17,7 +17,6 @@ import { glass, ViewToggle } from './ViewToggle';
 const SPRING = { type: 'spring', stiffness: 300, damping: 28 } as const;
 /** Beat lengths at 1x. Divided by playback speed. */
 const BEATS = { anticipate: 440, retarget: 680, settle: 600 };
-const GHOST = 0.4;
 
 type Phase = 'idle' | 'anticipate' | 'retarget' | 'settle';
 type Beat = { phase: Phase; from: number; to: number };
@@ -44,7 +43,7 @@ const shortAddr = (value: string) => (value.startsWith('0x') && value.length > 7
 function valueText(value: string) {
   if (value === '?') return <span className="italic text-ink-dim" title="Not written yet">?</span>;
   if (value === 'NULL') return <span className="text-ink-muted">NULL</span>;
-  if (value.startsWith('0x')) return <span className="text-gold">{shortAddr(value)}</span>;
+  if (value.startsWith('0x')) return <span className="text-stage-wire">{shortAddr(value)}</span>;
   return <span className="text-ink">{value}</span>;
 }
 
@@ -105,12 +104,12 @@ function Wire({ from, fromView, to, toView, oldTo, oldToView, oldIsUnset, progre
       <motion.path
         d={d}
         fill="none"
-        stroke={active ? '#fbbf24' : '#f59e0b'}
-        strokeWidth={active ? 2.5 : 1.8}
+        stroke={active ? '#fbbf24' : '#7dd3fc'}
+        strokeWidth={active ? 3 : 2.2}
         strokeLinecap="round"
         markerEnd={`url(#${markerId})`}
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 1 }}
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       />
     </g>
@@ -120,36 +119,36 @@ function Wire({ from, fromView, to, toView, oldTo, oldToView, oldIsUnset, progre
 /* ---------------------------------------------------------------- node */
 
 function NodeBox({
-  node, pos, ghost, pulse, landed, detached, pointed,
-}: { node: Shown; pos: XY; ghost: boolean; pulse: boolean; landed: boolean; detached: boolean; pointed: boolean }) {
+  node, pos, pulse, landed, detached, pointed,
+}: { node: Shown; pos: XY; pulse: boolean; landed: boolean; detached: boolean; pointed: boolean }) {
   return (
     <motion.div
       className="absolute left-0 top-0"
       style={{ x: pos.x, y: pos.y, width: NODE_W, height: NODE_H }}
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: ghost ? GHOST : 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.72, transition: { duration: 0.38, ease: [0.4, 0, 0.2, 1] } }}
-      transition={{ opacity: { duration: 0.3 }, scale: SPRING }}
+      initial={{ scale: 0.85 }}
+      animate={{ scale: 1 }}
+      exit={{ scale: 0, transition: { duration: 0.38, ease: [0.4, 0, 0.2, 1] } }}
+      transition={SPRING}
     >
       <div
         className={cn(
           'relative flex h-full overflow-visible rounded-xl border font-mono shadow-[0_14px_30px_-18px_rgba(0,0,0,0.95)] transition-[border-color,box-shadow,background-color] duration-300',
           // Light yellow: a pointer variable (head, cur, prev, ...) points at this node.
-          pointed ? 'bg-[#3b3519]' : 'bg-surface',
-          landed ? 'border-gold shadow-[0_0_0_4px_rgba(245,158,11,0.18)]'
-            : pointed ? 'border-point/80 shadow-[0_0_0_4px_rgba(253,230,138,0.22)]' : 'border-line-strong',
+          pointed ? 'bg-stage-pointed' : 'bg-stage-card',
+          landed ? 'border-gold shadow-[0_0_0_4px_rgba(245,158,11,0.4)]'
+            : pointed ? 'border-point shadow-[0_0_0_4px_rgba(253,230,138,0.3)]' : 'border-stage-edge',
           detached && 'border-dashed',
         )}
       >
         {/* Data chamber */}
-        <div className="flex flex-col justify-center rounded-l-xl bg-obsidian/40 px-3" style={{ width: DATA_W }}>
-          <span className="text-[9.5px] uppercase tracking-wider text-ink-dim">data</span>
-          <span className="truncate text-[16px] leading-6">{valueText(node.data)}</span>
+        <div className="flex flex-col justify-center rounded-l-xl bg-stage-board/40 px-3" style={{ width: DATA_W }}>
+          <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-muted">data</span>
+          <span className="truncate text-[18px] font-semibold leading-6 text-ink">{valueText(node.data)}</span>
         </div>
         {/* Next-pointer socket */}
-        <div className="relative flex flex-1 flex-col justify-center border-l border-line pl-3">
-          <span className="text-[9.5px] uppercase tracking-wider text-ink-dim">next</span>
-          <span className="text-[12px] leading-5">
+        <div className="relative flex flex-1 flex-col justify-center border-l border-stage-line pl-3">
+          <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-muted">next</span>
+          <span className="text-[13px] font-medium leading-5 text-ink">
             {node.next === 'NULL' ? (
               <span className="inline-flex items-center gap-1 text-ink-muted"><span aria-hidden>⏚</span>NULL</span>
             ) : valueText(node.next)}
@@ -159,7 +158,7 @@ function NodeBox({
             style={{ right: SOCKET_INSET - 5 }}
             aria-hidden
           >
-            <span className={cn('block h-2.5 w-2.5 rounded-full border-2 border-obsidian', node.next === '?' ? 'bg-ink-dim' : 'bg-gold')} />
+            <span className={cn('block h-2.5 w-2.5 rounded-full border-2 border-stage-board', node.next === '?' ? 'bg-ink-muted' : 'bg-stage-wire')} />
             {pulse && (
               <motion.span
                 className="absolute -inset-1.5 rounded-full border-2 border-gold"
@@ -171,7 +170,7 @@ function NodeBox({
           </span>
         </div>
       </div>
-      <div className="mt-1 text-center font-mono text-[10px] text-ink-dim">{node.addr}</div>
+      <div className="mt-1 text-center font-mono text-[11.5px] text-ink-muted">{node.addr}</div>
     </motion.div>
   );
 }
@@ -181,11 +180,11 @@ function NodeBox({
 function Badge({ role, at }: { role: Role; at: Pt }) {
   return (
     <motion.div
-      className="absolute left-0 top-0 whitespace-nowrap rounded-full border px-2 font-mono text-[11px] font-medium leading-[20px] shadow-[0_4px_12px_-4px_rgba(0,0,0,0.8)]"
-      style={{ color: role.color, borderColor: `${role.color}66`, backgroundColor: '#0d0f12', height: BADGE_H }}
-      initial={{ opacity: 0, x: at.x, y: at.y - 8 }}
-      animate={{ opacity: 1, x: at.x, y: at.y }}
-      exit={{ opacity: 0, transition: { duration: 0.2 } }}
+      className="absolute left-0 top-0 whitespace-nowrap rounded-full border px-2 font-mono text-[12px] font-semibold leading-[20px] shadow-[0_4px_12px_-4px_rgba(0,0,0,0.8)]"
+      style={{ color: role.color, borderColor: role.color, backgroundColor: '#0b1530', height: BADGE_H }}
+      initial={{ x: at.x, y: at.y - 8 }}
+      animate={{ scale: 1, x: at.x, y: at.y }}
+      exit={{ scale: 0, transition: { duration: 0.2 } }}
       transition={SPRING}
     >
       {role.label}
@@ -261,15 +260,6 @@ export function ListStage({ frames, steps, index, speed, onBusyChange, view, onV
   const early = beat.phase === 'anticipate' || beat.phase === 'retarget';
   const diff = useMemo(() => diffFrames(before === target ? undefined : before, target), [before, target]);
   const rewired = useMemo(() => new Map(diff.rewires.map((item) => [item.from, item])), [diff]);
-  const focus = useMemo(() => {
-    const set = new Set<string>();
-    diff.rewires.forEach((item) => {
-      set.add(item.from);
-      if (item.oldTo.startsWith('0x')) set.add(item.oldTo);
-      if (item.newTo.startsWith('0x')) set.add(item.newTo);
-    });
-    return set;
-  }, [diff]);
 
   const landedOn = useMemo(() => new Set(diff.rewires.map((item) => item.newTo)), [diff]);
 
@@ -359,31 +349,28 @@ export function ListStage({ frames, steps, index, speed, onBusyChange, view, onV
   const markerHot = 'cc-list-arrow-hot';
 
   return (
-    <div ref={stageRef} className="relative h-full w-full overflow-hidden bg-obsidian [background-image:radial-gradient(#222731_1px,transparent_1px)] [background-size:20px_20px]">
+    <div ref={stageRef} className="relative h-full w-full overflow-hidden bg-stage-board [background-image:radial-gradient(#24365f_1px,transparent_1px)] [background-size:20px_20px]">
       <div className="absolute left-3 top-3 z-20"><ViewToggle view={view} onViewChange={onViewChange} /></div>
       {headRole && (
         <div className={cn(glass, 'absolute right-3 top-3 z-20 hidden items-center gap-2 px-2.5 py-1.5 font-mono text-[12px] sm:flex')}>
           <span className="text-ink-muted">{headRole.name}</span>
-          <span className={headRole.target ? 'text-gold' : 'text-ink-dim'}>{headRole.target ?? 'NULL'}</span>
+          <span className={headRole.target ? 'text-stage-wire' : 'text-ink-dim'}>{headRole.target ?? 'NULL'}</span>
         </div>
       )}
 
       {/* Plain-English micro-caption */}
       <div className="pointer-events-none absolute inset-x-0 top-14 z-20 flex justify-center px-4" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={caption}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.2 }}
-            className={cn(glass, 'max-w-[min(640px,100%)] truncate rounded-full px-3.5 py-1 text-center text-[12.5px] text-ink')}
-            title={caption}
-          >
-            <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-gold align-middle" />
-            {caption}
-          </motion.p>
-        </AnimatePresence>
+        <motion.p
+          key={caption}
+          initial={{ y: -6 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.2 }}
+          className={cn(glass, 'max-w-[min(640px,100%)] truncate rounded-full px-3.5 py-1 text-center text-[14px] font-medium text-ink')}
+          title={caption}
+        >
+          <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-gold align-middle" />
+          {caption}
+        </motion.p>
       </div>
 
       <motion.div
@@ -396,7 +383,7 @@ export function ListStage({ frames, steps, index, speed, onBusyChange, view, onV
         <svg className="pointer-events-none absolute inset-0 overflow-visible" width={world.width} height={world.height} aria-hidden>
           <defs>
             <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#f59e0b" />
+              <path d="M0 0 L10 5 L0 10 z" fill="#7dd3fc" />
             </marker>
             <marker id={markerHot} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill="#fbbf24" />
@@ -479,7 +466,6 @@ export function ListStage({ frames, steps, index, speed, onBusyChange, view, onV
                 key={node.addr}
                 node={node}
                 pos={positions.current.get(node.addr)!}
-                ghost={early && focus.size > 0 && !focus.has(node.addr)}
                 pulse={beat.phase === 'anticipate' && Boolean(change)}
                 landed={(beat.phase === 'settle' && landedOn.has(node.addr)) || (!early && steps[index - 1]?.active === node.addr)}
                 detached={Boolean(target.head) && !node.inHeadChain && node.row === 0}
@@ -491,9 +477,9 @@ export function ListStage({ frames, steps, index, speed, onBusyChange, view, onV
 
         {showDock && (
           <motion.div
-            className="absolute left-0 top-0 grid h-10 w-16 place-items-center rounded-lg border border-dashed border-line-strong font-mono text-[11px] text-ink-dim"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, x: dock.x, y: dock.y }}
+            className="absolute left-0 top-0 grid h-10 w-16 place-items-center rounded-lg border border-dashed border-stage-edge font-mono text-[11px] text-ink-dim"
+            initial={{ x: dock.x, y: dock.y }}
+            animate={{ x: dock.x, y: dock.y }}
             transition={SPRING}
           >
             <span><span aria-hidden className="mr-1">⏚</span>NULL</span>
@@ -512,7 +498,7 @@ export function ListStage({ frames, steps, index, speed, onBusyChange, view, onV
             key={name}
             className={cn(
               'rounded-full border px-2 py-0.5 font-mono text-[10.5px] transition-colors duration-200',
-              beat.phase === name ? 'border-gold/60 bg-gold/15 text-gold' : 'border-line text-ink-dim',
+              beat.phase === name ? 'border-gold/60 bg-gold/15 text-gold' : 'border-stage-line text-ink-dim',
             )}
           >
             {i + 1} {name === 'anticipate' ? 'highlight' : name === 'retarget' ? 'retarget' : 'settle'}

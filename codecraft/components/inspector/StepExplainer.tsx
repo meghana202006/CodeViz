@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, TriangleAlert } from 'lucide-react';
 import { CodeLine } from '@/lib/highlight';
 import type { Step } from '@/lib/types';
 import { pad2 } from '@/lib/utils';
@@ -11,10 +11,12 @@ type Props = {
   source: string;
   /** Alex's spoken line for this step (Gemini), when voice is on and it has been written. */
   narration?: string;
+  /** Non-fatal undefined behaviour on this step (a read of uninitialized or freed memory). */
+  ubWarning?: string;
   onAsk: (q: string) => void;
 };
 
-export function StepExplainer({ step, index, total, next, source, narration, onAsk }: Props) {
+export function StepExplainer({ step, index, total, next, source, narration, ubWarning, onAsk }: Props) {
   return (
     <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4">
       <div>
@@ -28,6 +30,23 @@ export function StepExplainer({ step, index, total, next, source, narration, onA
           </p>
         )}
       </div>
+
+      {ubWarning && (
+        <div className="rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-[12.5px] leading-5" role="status">
+          <div className="flex items-center gap-1.5 font-semibold text-warn">
+            <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+            Undefined behaviour
+          </div>
+          <p className="mt-0.5 text-ink">{ubWarning}. The program keeps going, but the value it read is leftover garbage, so the result can differ from run to run.</p>
+          <button
+            type="button"
+            onClick={() => onAsk(`Line ${step.line}: ${ubWarning}. Why is that dangerous in C, and how do I fix it?`)}
+            className="mt-1.5 text-[12px] font-medium text-warn underline decoration-warn/40 underline-offset-2 hover:decoration-warn"
+          >
+            Ask the mentor why this is dangerous
+          </button>
+        </div>
+      )}
 
       <div className="overflow-hidden rounded-lg border border-line bg-obsidian">
         <div className="border-b border-line px-3 py-1 text-[11.5px] text-ink-dim">Running line {step.line}</div>

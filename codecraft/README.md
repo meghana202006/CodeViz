@@ -1,25 +1,30 @@
-# CodeCraft UI shell
+# CodeCraft
 
-Static, mock-data UI for the C visualizer. No backend, compiler or runner.
+Learn Data Structures & Algorithms in C by watching your own code run. CodeCraft really compiles and
+runs any C program, records every change to memory, and animates it: arrays, stacks, queues, linked
+lists, trees (BST/AVL), graphs and recursion. An AI tutor explains each step by text or voice.
 
-    npm install
-    npm run dev
+## Quick start
 
-## Structure
-- `app/` layout, global styles, page
-- `components/layout/` Navbar, PlaybackBar, TabbedDrawer (collapsible tabbed panel)
-- `components/editor/` CodeEditor (Monaco-style mock: execution line, squiggles, inline values)
-- `components/terminal/` Console, Input (stdin), AI Mentor panes
-- `components/visualization/` React Flow canvas and custom nodes
-- `components/inspector/` Stack & Heap view, AI Step Explainer
-- `components/workbench/Workbench.tsx` owns all local state and wires everything together
-- `hooks/` usePlayback, useMentorChat
-- `lib/mock-data.ts` the 20-step trace (same `Step` shape a real tracer can emit), `lib/graph.ts` step to nodes/edges
+```bash
+npm install
+npx next dev -p 3100      # then open http://localhost:3100
+```
+
+You need Node.js 22, Python 3.14, and MSYS2 with GCC, Clang 21 and GDB. For the AI mentor and voice, put
+`GEMINI_API_KEY=...` in `.env.local` (optional; without it, an offline mentor is used).
 
 ## Shortcuts
-Cmd/Ctrl+Enter runs a trace, Left/Right steps, Space plays or pauses.
+Ctrl/Cmd + Enter runs a trace, ← / → step, Space plays or pauses.
 
-## Next steps
-- Replace `CodeEditor` internals with `@monaco-editor/react`, using deltaDecorations for the current line and setModelMarkers for diagnostics.
-- Replace `STEPS` with the tracer's output. `buildListGraph` already derives the graph from a `Step`.
-- Swap fixed 65/35 and 60/40 splits for `react-resizable-panels` if you want drag handles.
+## Documentation
+- **[docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md)**: features, complete workflow, tech
+  stack, architecture, data formats, setup and limits.
+- [CLAUDE.md](CLAUDE.md): detailed developer notes and coding rules.
+
+## Checks
+```bash
+npm run typecheck
+npm test               # renderer and frontend (Vitest)
+npm run test:tracer    # C tracer end to end (Python)
+```

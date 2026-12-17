@@ -13,7 +13,16 @@ export const dynamic = 'force-dynamic';
 const MAX_STEPS = 20;
 const MAX_CODE = 6_000;
 
-type StepIn = { index: number; line: number; source: string; event: string; title: string; facts: string[] };
+type StepIn = {
+  index: number;
+  line: number;
+  source: string;
+  event: string;
+  title: string;
+  facts: string[];
+  passIndex?: number;
+  totalPasses?: number;
+};
 
 const SYSTEM = `You are Alex, a warm computer-science tutor narrating a C program as it runs, one step at a time, for a student watching an animation of memory.
 For each step write ONE or TWO short spoken sentences (at most 28 words total).
@@ -47,6 +56,8 @@ function readSteps(value: unknown): StepIn[] {
       event: clip(step.event, 40),
       title: clip(step.title, 120),
       facts: Array.isArray(step.facts) ? step.facts.slice(0, 8).map((fact) => clip(fact, 160)) : [],
+      ...(typeof step.passIndex === 'number' ? { passIndex: Math.floor(step.passIndex) } : {}),
+      ...(typeof step.totalPasses === 'number' ? { totalPasses: Math.floor(step.totalPasses) } : {}),
     }];
   });
 }
@@ -58,14 +69,23 @@ export async function POST(request: Request) {
   if (!geminiKey()) return NextResponse.json({ error: 'no key' }, { status: 503 });
 
   const structures = Array.isArray(body?.structures) ? body.structures.slice(0, 6).map((name) => clip(name, 60)).join(', ') : '';
+  const rawSel = body?.selectionRange && typeof body.selectionRange === 'object' ? (body.selectionRange as Record<string, unknown>) : null;
+  const selRange =
+    rawSel && typeof rawSel.startLine === 'number' && typeof rawSel.endLine === 'number'
+      ? `Lines ${Math.floor(rawSel.startLine)}–${Math.floor(rawSel.endLine)}`
+      : '';
+  const selectedText = clip(body?.selectedText ?? rawSel?.selectedText, 2_000);
   const prompt = [
     'Program:',
     clip(body?.code, MAX_CODE),
     structures ? `Data structures on screen: ${structures}` : '',
+    selRange || selectedText
+      ? `Focused selection (${selRange || 'highlighted block'}):\n${selectedText}\nFocus narration specifically on what this highlighted block is doing in each pass/step.`
+      : '',
     'Steps to narrate (JSON):',
     JSON.stringify(steps),
     'Return a JSON array with one {index, text} per step, same indexes.',
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 
   const raw = await generateText({ system: SYSTEM, turns: [{ role: 'user', text: prompt }], maxTokens: 2_000, temperature: 0.8, json: SCHEMA, timeoutMs: 20_000 });
   if (!raw) return NextResponse.json({ error: 'narration unavailable' }, { status: 503 });

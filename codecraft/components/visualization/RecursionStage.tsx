@@ -23,7 +23,7 @@ import { glass, ViewToggle } from './ViewToggle';
 const SPRING = { type: 'spring', stiffness: 300, damping: 28 } as const;
 const PAD = { top: 26, left: 32, right: 32, bottom: 30 };
 const RAIL_W = 176;
-const COLORS = { gold: '#f59e0b', ok: '#5ec28f', line: '#2f3643', dim: '#5f6978' };
+const COLORS = { gold: '#f59e0b', ok: '#5ec28f', line: '#7f9fdc' };
 
 type Props = {
   frames: TraceFrame[];
@@ -52,10 +52,10 @@ function CallBox({ node, status, ret, fresh }: { node: CallNode; status: CallSta
     <motion.div
       className="absolute left-0 top-0 font-mono"
       style={{ x: node.x - node.w / 2 + PAD.left, y: node.y + PAD.top, width: node.w, height: CALL_H }}
-      initial={fresh ? { opacity: 0, scale: 0.6 } : false}
-      animate={{ opacity: status === 'done' ? 0.92 : 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.7, transition: { duration: 0.2 } }}
-      transition={{ opacity: { duration: 0.25 }, scale: SPRING }}
+      initial={fresh ? { scale: 0.6 } : false}
+      animate={{ scale: 1 }}
+      exit={{ scale: 0, transition: { duration: 0.2 } }}
+      transition={SPRING}
       title={`${node.fn}(${node.params.map((name, i) => `${name} = ${node.args[i]}`).join(', ')})${ret !== undefined ? ` returned ${ret}` : ''} · call #${node.order}`}
     >
       {status === 'active' && (
@@ -64,35 +64,35 @@ function CallBox({ node, status, ret, fresh }: { node: CallNode; status: CallSta
       <div
         className={cn(
           'relative flex h-full items-center justify-center whitespace-nowrap rounded-xl border-2 px-3 text-[13px] font-semibold shadow-[0_10px_24px_-14px_rgba(0,0,0,0.95)] transition-[background-color,border-color,color,box-shadow] duration-300',
-          status === 'active' && 'border-gold bg-gold/15 text-gold-soft shadow-[0_0_0_4px_rgba(245,158,11,0.16)]',
-          status === 'waiting' && 'border-point/60 bg-surface-raised text-ink',
-          status === 'returning' && 'border-ok bg-ok/15 text-ok shadow-[0_0_0_4px_rgba(94,194,143,0.18)]',
-          status === 'done' && 'border-ok/45 bg-surface text-ink-muted',
+          status === 'active' && 'border-gold bg-stage-changed text-ink shadow-[0_0_0_4px_rgba(245,158,11,0.35)]',
+          status === 'waiting' && 'border-point bg-stage-raised text-ink',
+          status === 'returning' && 'border-ok bg-ok/25 text-ok shadow-[0_0_0_4px_rgba(94,194,143,0.35)]',
+          status === 'done' && 'border-ok bg-stage-card text-ink',
         )}
       >
         <span className="text-syn-fn">{node.fn}</span>
         <span className="text-ink-dim">(</span>
-        <span className={status === 'active' ? 'text-gold-soft' : status === 'done' ? 'text-ink-muted' : 'text-syn-number'}>{node.args.join(', ')}</span>
+        <span className={status === 'active' ? 'text-gold-soft' : 'text-ink'}>{node.args.join(', ')}</span>
         <span className="text-ink-dim">)</span>
       </div>
-      <span className="absolute -left-1.5 -top-2 rounded-full border border-line-strong bg-obsidian px-1 text-[9px] leading-[13px] text-ink-dim">
+      <span className="absolute -left-1.5 -top-2 rounded-full border border-stage-edge bg-stage-board px-1 text-[9px] leading-[13px] text-ink-dim">
         {node.order}
       </span>
       {done && ret !== undefined && (
         <motion.span
           className={cn(
             'absolute -right-2 -top-2.5 rounded-full border px-1.5 text-[10.5px] font-semibold leading-[16px]',
-            status === 'returning' ? 'border-ok bg-ok text-obsidian' : 'border-ok/50 bg-obsidian text-ok',
+            status === 'returning' ? 'border-ok bg-ok text-obsidian' : 'border-ok/50 bg-stage-board text-ok',
           )}
-          initial={{ opacity: 0, scale: 0.4 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.4 }}
+          animate={{ scale: 1 }}
           transition={SPRING}
         >
           = {ret}
         </motion.span>
       )}
       {status === 'waiting' && (
-        <span className="absolute -bottom-[15px] left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] uppercase tracking-wider text-point/70">waiting</span>
+        <span className="absolute -bottom-[15px] left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] uppercase tracking-wider text-point">waiting</span>
       )}
     </motion.div>
   );
@@ -170,7 +170,7 @@ export function RecursionStage({ frames, tree, index, speed, view, onViewChange,
   return (
     <div
       ref={stageRef}
-      className="relative h-full w-full touch-none overflow-hidden bg-obsidian [background-image:radial-gradient(#222731_1px,transparent_1px)] [background-size:20px_20px]"
+      className="relative h-full w-full touch-none overflow-hidden bg-stage-board [background-image:radial-gradient(#24365f_1px,transparent_1px)] [background-size:20px_20px]"
       onWheel={(event) => zoomBy(event.deltaY < 0 ? 1.1 : 1 / 1.1)}
       onPointerDown={(event: ReactPointerEvent<HTMLDivElement>) => {
         if ((event.target as HTMLElement).closest('button,[role="group"]')) return;
@@ -190,31 +190,28 @@ export function RecursionStage({ frames, tree, index, speed, view, onViewChange,
           {view && onViewChange && <div className="absolute left-3 top-3 z-20"><ViewToggle view={view} onViewChange={onViewChange} /></div>}
           <div className={cn(glass, 'absolute right-3 top-3 z-20 flex items-center gap-2.5 px-2.5 py-1 font-mono text-[11px] text-ink-muted')}>
             <span>calls <span className="text-ink">{calls}</span></span>
-            <span className="h-3 w-px bg-line" />
+            <span className="h-3 w-px bg-stage-line" />
             <span>depth <span className="text-gold">{depth}</span>/<span className="text-ink">{tree.maxDepth + 1}</span></span>
             {tree.recursiveFns.length > 0 && (
               <>
-                <span className="hidden h-3 w-px bg-line sm:block" />
+                <span className="hidden h-3 w-px bg-stage-line sm:block" />
                 <span className="hidden sm:inline">recursive <span className="text-syn-fn">{tree.recursiveFns.join(', ')}</span></span>
               </>
             )}
           </div>
           <div className="pointer-events-none absolute inset-x-0 top-14 z-20 grid justify-items-center px-4" aria-live="polite">
-            <AnimatePresence initial={false}>
-              {caption && (
-                <motion.p
-                  key={caption}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.2 }}
-                  className={cn(glass, 'col-start-1 row-start-1 max-w-[min(680px,100%)] truncate rounded-full px-3.5 py-1 text-center font-mono text-[12.5px] text-ink')}
-                >
-                  <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-gold align-middle" />
-                  {caption}
-                </motion.p>
-              )}
-            </AnimatePresence>
+            {caption && (
+              <motion.p
+                key={caption}
+                initial={{ y: -6 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.2 }}
+                className={cn(glass, 'col-start-1 row-start-1 max-w-[min(680px,100%)] truncate rounded-full px-3.5 py-1 text-center font-mono text-[12.5px] text-ink')}
+              >
+                <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-gold align-middle" />
+                {caption}
+              </motion.p>
+            )}
           </div>
         </>
       )}
@@ -240,14 +237,14 @@ export function RecursionStage({ frames, tree, index, speed, view, onViewChange,
                   <motion.div
                     key={node.id}
                     layout={!reduce.current}
-                    initial={{ opacity: 0, y: -14, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: -24, transition: { duration: 0.22 } }}
+                    initial={{ y: -14, scale: 0.96 }}
+                    animate={{ y: 0, scale: 1 }}
+                    exit={{ scale: 0, transition: { duration: 0.18 } }}
                     transition={SPRING}
                     className={cn(
                       'shrink-0 rounded-lg border px-2 py-1 font-mono text-[11px] leading-[16px]',
                       i === 0 && status === 'returning' ? 'border-ok/70 bg-ok/10'
-                        : i === 0 ? 'border-gold/70 bg-gold/10' : 'border-line-strong bg-surface',
+                        : i === 0 ? 'border-gold/70 bg-gold/10' : 'border-stage-edge bg-stage-card',
                     )}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -287,7 +284,7 @@ export function RecursionStage({ frames, tree, index, speed, view, onViewChange,
             const parent = tree.nodes[node.parent];
             const status = statuses[i];
             const onChain = status === 'active' || status === 'waiting' || status === 'returning';
-            const color = status === 'returning' ? COLORS.ok : onChain ? COLORS.gold : status === 'done' ? `${COLORS.ok}88` : COLORS.line;
+            const color = status === 'returning' ? COLORS.ok : onChain ? COLORS.gold : status === 'done' ? COLORS.ok : COLORS.line;
             return (
               <motion.path
                 key={`e-${node.id}`}
@@ -326,15 +323,15 @@ export function RecursionStage({ frames, tree, index, speed, view, onViewChange,
               <motion.span
                 key={`ret-${node.id}-${at}`}
                 className="absolute left-0 top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-ok bg-ok px-2 font-mono text-[11.5px] font-bold leading-[20px] text-obsidian shadow-[0_6px_16px_-6px_rgba(94,194,143,0.8)]"
-                initial={{ x: node.x + PAD.left, y: node.y + PAD.top - 6, opacity: 0, scale: 0.6 }}
+                initial={{ x: node.x + PAD.left, y: node.y + PAD.top - 6, opacity: 1, scale: 0.6 }}
                 animate={{
                   x: [node.x + PAD.left, node.x + PAD.left, parent.x + PAD.left],
                   y: [node.y + PAD.top - 6, node.y + PAD.top - 14, parent.y + CALL_H + PAD.top - 4],
-                  opacity: [0, 1, 0],
+                  opacity: [1, 1, 0],
                   scale: [0.6, 1.1, 0.9],
                 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: flightMs / 1000, times: [0, 0.3, 1], ease: 'easeInOut' }}
+                transition={{ duration: flightMs / 1000, times: [0, 0.3, 1], ease: 'easeInOut', opacity: { duration: flightMs / 1000, times: [0, 0.97, 1] } }}
               >
                 ↑ {rets[i]}
               </motion.span>
@@ -353,11 +350,11 @@ export function RecursionStage({ frames, tree, index, speed, view, onViewChange,
       )}
 
       <div className={cn(glass, 'absolute bottom-3 right-3 z-20 flex items-center overflow-hidden')} role="group" aria-label="Zoom recursion tree">
-        <button type="button" className="grid h-7 w-7 place-items-center text-ink-muted hover:bg-surface-hover hover:text-ink" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.2)}><Minus className="h-3.5 w-3.5" /></button>
+        <button type="button" className="grid h-7 w-7 place-items-center text-ink-muted hover:bg-stage-raised hover:text-ink" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.2)}><Minus className="h-3.5 w-3.5" /></button>
         <span className="w-11 text-center font-mono text-[11px] tabular-nums text-ink-muted">{Math.round(camera.scale * 100)}%</span>
-        <button type="button" className="grid h-7 w-7 place-items-center text-ink-muted hover:bg-surface-hover hover:text-ink" aria-label="Zoom in" onClick={() => zoomBy(1.2)}><Plus className="h-3.5 w-3.5" /></button>
-        <span className="h-4 w-px bg-line" />
-        <button type="button" className={cn('grid h-7 w-7 place-items-center hover:bg-surface-hover', manual ? 'text-gold' : 'text-ink-muted')} aria-label="Fit to view" title="Fit to view (auto-follow)" onClick={() => setManual(null)}><Maximize className="h-3.5 w-3.5" /></button>
+        <button type="button" className="grid h-7 w-7 place-items-center text-ink-muted hover:bg-stage-raised hover:text-ink" aria-label="Zoom in" onClick={() => zoomBy(1.2)}><Plus className="h-3.5 w-3.5" /></button>
+        <span className="h-4 w-px bg-stage-line" />
+        <button type="button" className={cn('grid h-7 w-7 place-items-center hover:bg-stage-raised', manual ? 'text-gold' : 'text-ink-muted')} aria-label="Fit to view" title="Fit to view (auto-follow)" onClick={() => setManual(null)}><Maximize className="h-3.5 w-3.5" /></button>
       </div>
     </div>
   );

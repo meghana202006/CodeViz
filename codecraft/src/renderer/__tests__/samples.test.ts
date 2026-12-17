@@ -27,6 +27,8 @@ const EXPECT: Record<SamplePresetId, { shows: StructureKind[]; never?: Structure
   'queue-circular': { shows: ['queue'], never: ['array'] },
   'bst-inorder': { shows: ['tree'], never: ['graph', 'list'] },
   avl: { shows: ['tree'], never: ['graph', 'list'] },
+  // A min-heap of tree pointers: the array keeps its trees under it, never a force graph.
+  huffman: { shows: ['forest', 'tree'], never: ['graph', 'buckets', 'list'] },
   'graph-bfs': { shows: ['buckets', 'queue'] },
   'graph-matrix': { shows: ['matrix'] },
   'hash-table': { shows: ['buckets'] },

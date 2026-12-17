@@ -1,4 +1,5 @@
 import type { HeapNode, Step, Var } from '@/lib/types';
+import { persistOrder } from './slotOrder';
 
 /*
  * Pure model for the linked-list stage. Everything here is a function of the trace,
@@ -82,7 +83,7 @@ const ROLE_COLORS: Record<string, string> = {
   hi: '#f0616d',
   high: '#f0616d',
 };
-const FALLBACK_COLOR = '#9199a6';
+const FALLBACK_COLOR = '#c3cbd8';
 export const roleColor = (name: string) => ROLE_COLORS[name.toLowerCase()] ?? FALLBACK_COLOR;
 
 const isAddress = (value: string) => /^0x[0-9a-f]+$/i.test(value);
@@ -146,23 +147,30 @@ function rolesOf(step: Step, live: Set<string>): Role[] {
  * - Slot order persists between steps, so rewiring never shuffles boxes by itself.
  * - When the head chain reaches every live node, the row snaps to list order (the settle beat).
  * - A freshly allocated node floats below the row until it first joins the head chain.
+ * - A new node whose first link is to the list's front node (push front) floats in front of the row
+ *   from the moment it is allocated, so it never has to cross the row to join it.
  */
 export function buildListFrames(steps: Step[]): ListFrame[] {
   let order: string[] = [];
   const established = new Set<string>();
-
-  return steps.map((step) => {
+  const views = steps.map((step) => {
     const heap = new Map(step.heap.map((node) => [node.addr, node]));
-    order = order.filter((addr) => heap.has(addr));
-    step.heap.forEach((node) => { if (!order.includes(node.addr)) order.push(node.addr); });
-
     const anchor = canvasAnchor(step);
     const head = heap.has(anchor.value) ? anchor.value : null;
     const chain: string[] = [];
     for (let cursor = head; cursor && heap.has(cursor) && !chain.includes(cursor); cursor = nextOf(heap.get(cursor)!)) {
       chain.push(cursor);
     }
-    if (chain.length && chain.length === heap.size && chain.join() !== order.join()) order = [...chain];
+    return { heap, anchor, head, chain };
+  });
+  const front = frontBound(views);
+
+  return views.map(({ heap, anchor, head, chain }, index) => {
+    const step = steps[index];
+    order = persistOrder(order, [...heap.keys()], chain);
+    // Nodes bound for the front go before the row (persistOrder appends new ones at the end).
+    const ahead = order.filter((addr) => front.has(addr) && !chain.includes(addr) && !established.has(addr));
+    if (ahead.length) order = [...ahead, ...order.filter((addr) => !ahead.includes(addr))];
     const chainSet = new Set(chain);
     chain.forEach((addr) => established.add(addr));
 
@@ -181,6 +189,27 @@ export function buildListFrames(steps: Step[]): ListFrame[] {
 
     return { order: [...order], nodes, roles: rolesOf(step, new Set(heap.keys())), head, headName: anchor.name, slots: order.length };
   });
+}
+
+type StepView = { heap: Map<string, HeapNode>; head: string | null; chain: string[] };
+
+/**
+ * Nodes whose first written `next` is the list's front node at that step while they are not in the
+ * list yet: a push front. Looking ahead keeps the picture a pure function of the whole trace.
+ */
+function frontBound(views: StepView[]): Set<string> {
+  const decided = new Set<string>();
+  const front = new Set<string>();
+  views.forEach(({ heap, head, chain }) => {
+    heap.forEach((node, addr) => {
+      if (decided.has(addr)) return;
+      const next = nextOf(node);
+      if (next === '?') return;
+      decided.add(addr);
+      if (head && next === head && !chain.includes(addr)) front.add(addr);
+    });
+  });
+  return front;
 }
 
 /* ---------- Diff between two frames ---------- */
@@ -224,6 +253,8 @@ function pointerExpr(frame: ListFrame, addr: string) {
 }
 
 export function captionFor(before: ListFrame | undefined, after: ListFrame, diff: ListDiff, fallback: string): string {
+  // The first step has nothing to compare with: everything in memory is "new", but nothing just happened.
+  if (!before) return fallback;
   const rewire = diff.rewires[0];
   if (rewire && before) {
     const expr = pointerExpr(after, rewire.from);
@@ -233,6 +264,10 @@ export function captionFor(before: ListFrame | undefined, after: ListFrame, diff
     const skipped = rewire.oldTo !== 'NULL' && rewire.oldTo !== '?' ? before.nodes.get(rewire.oldTo) : undefined;
     if (skipped && skipped.next === rewire.newTo) {
       return `Bypassing node ${label(before, rewire.oldTo)}: ${expr} now points directly to ${dst}`;
+    }
+    // A node outside the list linking to its first node: the push-front link, not a reversal.
+    if (rewire.newTo === after.head && !after.nodes.get(rewire.from)?.inHeadChain) {
+      return `${expr} = ${after.headName}: ${src} now points to the front node ${dst}`;
     }
     const fromSlot = before.nodes.get(rewire.from)?.slot ?? 0;
     const toSlot = before.nodes.get(rewire.newTo)?.slot ?? after.nodes.get(rewire.newTo)?.slot ?? 0;

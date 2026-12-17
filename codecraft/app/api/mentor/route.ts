@@ -50,11 +50,24 @@ export async function POST(request: Request) {
   const question = clip(body?.question, 500);
   if (!question) return NextResponse.json({ error: 'no question' }, { status: 400 });
   const context = (body?.context && typeof body.context === 'object' ? body.context : {}) as Record<string, unknown>;
+  const rawSel = body?.selectionRange && typeof body.selectionRange === 'object' ? (body.selectionRange as Record<string, unknown>) : null;
+  const rawPass = body?.passInfo && typeof body.passInfo === 'object' ? (body.passInfo as Record<string, unknown>) : null;
+  const selectedText = clip(body?.selectedText ?? rawSel?.selectedText, 2_000);
+  const focusSummary =
+    rawSel && typeof rawSel.startLine === 'number' && typeof rawSel.endLine === 'number'
+      ? `Focused selection: lines ${Math.floor(rawSel.startLine)}-${Math.floor(rawSel.endLine)}${
+          rawPass && typeof rawPass.passIndex === 'number' && typeof rawPass.totalPasses === 'number'
+            ? ` (pass ${Math.floor(rawPass.passIndex)} of ${Math.floor(rawPass.totalPasses)}, step ${Math.floor(Number(rawPass.stepInPass ?? 1))} of ${Math.floor(Number(rawPass.passStepCount ?? 1))})`
+            : ''
+        }`
+      : '';
 
   const situation = [
     'Current C program:',
     clip(body?.code, 6_000) || '(no source loaded)',
     '',
+    focusSummary,
+    selectedText ? `Highlighted block:\n${selectedText}` : '',
     `Animation position: ${clip(context.position, 40)}, line ${clip(context.line, 10)}: ${clip(context.source, 240)}`,
     `This step: ${clip(context.title, 160)}. ${clip(context.detail, 600)}`,
     list(context.facts, 8).length ? `What this step changed: ${list(context.facts, 8).join('; ')}` : '',
@@ -62,6 +75,9 @@ export async function POST(request: Request) {
     clip(context.memory, 2_500) ? `Memory right now:\n${clip(context.memory, 2_500)}` : '',
     clip(context.stdout, 400) ? `Program output so far: ${clip(context.stdout, 400)}` : '',
     clip(context.error, 400) ? `The program stopped with an error: ${clip(context.error, 400)}` : '',
+    clip(context.ubWarning, 200)
+      ? `Undefined behaviour on this line (the program keeps running, but the result is not reliable): ${clip(context.ubWarning, 200)}. If asked, explain why reading uninitialized or freed memory is dangerous in C, using this program's variable.`
+      : '',
     '',
     `Student: ${question}`,
   ].filter(Boolean).join('\n');

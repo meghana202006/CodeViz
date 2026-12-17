@@ -91,3 +91,71 @@ export function summarizeMemory(frame: TraceFrame | undefined): string {
     });
   return ['Variables:', ...vars, heap.length ? 'Heap:' : '', ...heap].filter(Boolean).join('\n').slice(0, 2_500);
 }
+
+const C_KEYWORDS = new Set([
+  'auto', 'break', 'case', 'char', 'const', 'continue', 'default', 'do', 'double',
+  'else', 'enum', 'extern', 'float', 'for', 'goto', 'if', 'inline', 'int', 'long',
+  'register', 'restrict', 'return', 'short', 'signed', 'sizeof', 'static', 'struct',
+  'switch', 'typedef', 'union', 'unsigned', 'void', 'volatile', 'while',
+  '_Bool', '_Complex', '_Imaginary', 'NULL', 'true', 'false', 'bool',
+]);
+
+/** Strips C line (`//`) and block (`/* ... *\/`) comments while preserving string/char literals. */
+export function stripCComments(source: string): string {
+  let out = '';
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (ch === '"' || ch === "'") {
+      const quote = ch;
+      out += ch;
+      i += 1;
+      while (i < source.length) {
+        const c = source[i];
+        out += c;
+        i += 1;
+        if (c === '\\' && i < source.length) {
+          out += source[i];
+          i += 1;
+        } else if (c === quote) {
+          break;
+        }
+      }
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      i += 2;
+      while (i < source.length && source[i] !== '\n') i += 1;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < source.length && !(source[i] === '*' && source[i + 1] === '/')) i += 1;
+      i = Math.min(source.length, i + 2);
+      out += ' ';
+      continue;
+    }
+    out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+/** Extracts non-keyword C identifiers referenced in a code snippet (ignoring comments and literals). */
+export function extractCIdentifiers(snippet: string): Set<string> {
+  const noComments = stripCComments(snippet);
+  const noLiterals = noComments.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ');
+  const ids = new Set<string>();
+  const matches = noLiterals.matchAll(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g);
+  for (const match of matches) {
+    const token = match[1];
+    if (!C_KEYWORDS.has(token)) ids.add(token);
+  }
+  return ids;
+}
+
+/** Summarizes variables, heap nodes, and pointer mutations between pass entry and exit snapshots. */
+export function describePassChanges(exitFrame: TraceFrame, entryFrame: TraceFrame | null): string[] {
+  return describeChanges(exitFrame, entryFrame ?? undefined);
+}

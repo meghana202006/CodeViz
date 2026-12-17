@@ -1,7 +1,7 @@
 'use client';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import {
-  ArrowLeftRight, ArrowUpDown, Brackets, Check, ChevronDown, ChevronsLeftRight, FileCode2, GitBranch, GitFork, Grid3x3, Hash, Layers,
+  ArrowLeftRight, ArrowUpDown, Brackets, Check, ChevronDown, ChevronsLeftRight, FileCode2, GitBranch, GitFork, GitMerge, Grid3x3, Hash, Layers,
   Layers3, List, ListX, Loader2, Mic, Network, Play, Repeat2, RotateCw, Scale, Search, Share2, TowerControl, type LucideIcon,
 } from 'lucide-react';
 import { PRESET_GROUPS, PRESET_LIST, presetMeta } from '@/lib/presets';
@@ -23,6 +23,7 @@ const ICONS: Record<PresetId, LucideIcon> = {
   tree: Network,
   'bst-inorder': GitBranch,
   avl: Scale,
+  huffman: GitMerge,
   'graph-bfs': Share2,
   'graph-matrix': Grid3x3,
   'hash-table': Hash,
@@ -51,10 +52,10 @@ function LogoMark() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
       <rect width="24" height="24" rx="6" fill="#f59e0b" />
-      <path d="M7 8.5h4m2 0h4M7 15.5h4m2 0h4M12 10v4" stroke="#0d0f12" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="7" cy="8.5" r="1.6" fill="#0d0f12" />
-      <circle cx="17" cy="8.5" r="1.6" fill="#0d0f12" />
-      <circle cx="12" cy="15.5" r="1.6" fill="#0d0f12" />
+      <path d="M7 8.5h4m2 0h4M7 15.5h4m2 0h4M12 10v4" stroke="#0b1530" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="7" cy="8.5" r="1.6" fill="#0b1530" />
+      <circle cx="17" cy="8.5" r="1.6" fill="#0b1530" />
+      <circle cx="12" cy="15.5" r="1.6" fill="#0b1530" />
     </svg>
   );
 }
@@ -108,7 +109,8 @@ export function Navbar({ preset, loadingPreset, fileName, dirty, speaking, onPre
               <span className="text-[12px] font-semibold text-ink">Sample programs</span>
               <span className="text-[11px] text-ink-dim">Layout is detected from memory, as for your own code</span>
             </div>
-            <Dropdown.RadioGroup value={preset} onValueChange={(v) => onPresetChange(v as PresetId)} className="gap-x-2 sm:columns-2">
+            {/* Items load on select, not on value change: picking the checked sample again must restore it after edits. */}
+            <Dropdown.RadioGroup value={preset} className="gap-x-2 sm:columns-2">
               {PRESET_GROUPS.map((group) => (
                 <div key={group} className="mb-2 break-inside-avoid">
                   <Dropdown.Label className="px-2 pb-1 pt-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-ink-dim">{group}</Dropdown.Label>
@@ -119,6 +121,7 @@ export function Navbar({ preset, loadingPreset, fileName, dirty, speaking, onPre
                       <Dropdown.RadioItem
                         key={item.id}
                         value={item.id}
+                        onSelect={() => onPresetChange(item.id)}
                         className="group/item flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 outline-none data-[highlighted]:bg-surface-hover data-[state=checked]:bg-gold/10"
                       >
                         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-line bg-surface text-ink-muted group-data-[highlighted]/item:text-ink group-data-[state=checked]/item:border-gold/40 group-data-[state=checked]/item:text-gold">

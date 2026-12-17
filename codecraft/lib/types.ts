@@ -3,7 +3,7 @@ export type CuratedPresetId = 'linked-list' | 'list-delete' | 'list-reverse' | '
 /** Plain C samples in lib/samples/, pre-traced into public/samples/ by `python -m tracer.build_samples`. */
 export type SamplePresetId =
   | 'bubble-sort' | 'binary-search' | 'dlist' | 'stack-array' | 'stack-list' | 'queue-circular'
-  | 'bst-inorder' | 'avl' | 'graph-bfs' | 'graph-matrix' | 'hash-table'
+  | 'bst-inorder' | 'avl' | 'huffman' | 'graph-bfs' | 'graph-matrix' | 'hash-table'
   | 'factorial' | 'fibonacci' | 'hanoi';
 export type PresetId = CuratedPresetId | SamplePresetId;
 /**
@@ -49,6 +49,14 @@ export type Diagnostic = {
   severity: 'error' | 'warning';
   message: string;
   fix?: string;
+  /** The whole line with the compiler's own correction applied. */
+  suggestion?: string;
 };
 
 export type ChatMessage = { id: number; role: 'user' | 'ai'; text: string };
+
+export type SelectionRange = {
+  startLine: number;
+  endLine: number;
+  selectedText: string;
+};

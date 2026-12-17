@@ -4,7 +4,10 @@ import type { ReactNode } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 
-export type DrawerTab = { id: string; label: string; hint?: string; icon: LucideIcon; dot?: boolean; content: ReactNode };
+export type DrawerTab = { id: string; label: string; hint?: string; icon: LucideIcon; dot?: boolean; content: ReactNode;
+  /** A number next to the label (problems to fix), in the colour of the worst one. */
+  count?: { value: number; tone: 'danger' | 'warn' };
+};
 
 type Props = {
   tabs: DrawerTab[];
@@ -39,6 +42,11 @@ export function TabbedDrawer({ tabs, value, onValueChange, open, onOpenChange, b
               {t.label}
               {t.hint && <span className="hidden font-mono text-[10.5px] text-ink-dim lg:inline">{t.hint}</span>}
               {t.dot && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
+              {t.count && t.count.value > 0 && (
+                <span className={cn('min-w-[18px] rounded-full px-1 text-center text-[11px] font-semibold leading-[18px] text-obsidian', t.count.tone === 'danger' ? 'bg-danger' : 'bg-warn')}>
+                  {t.count.value}
+                </span>
+              )}
             </TabsTrigger>
           ))}
         </TabsList>

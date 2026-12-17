@@ -1,0 +1,6117 @@
+[
+ {
+  "step": 0,
+  "line_number": 15,
+  "event": "call",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [],
+  "nodes": [],
+  "edges": [],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Call main",
+   "explanation": "main gets a new stack frame."
+  }
+ },
+ {
+  "step": 1,
+  "line_number": 16,
+  "event": "alloc",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "?",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "?",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   }
+  ],
+  "edges": [],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "malloc reserves 16 bytes at 0x8000",
+   "explanation": "h now points to the new block. Its fields are uninitialised (?) until written."
+  }
+ },
+ {
+  "step": 2,
+  "line_number": 17,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "?",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   }
+  ],
+  "edges": [],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "h->size = 0;",
+   "explanation": "Changed h->size: ? → 0."
+  }
+ },
+ {
+  "step": 3,
+  "line_number": 18,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   }
+  ],
+  "edges": [],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "h->capacity = 5;",
+   "explanation": "Changed h->capacity: ? → 5."
+  }
+ },
+ {
+  "step": 4,
+  "line_number": 19,
+  "event": "alloc",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 0
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "malloc reserves 40 bytes at 0x8020",
+   "explanation": "Its fields are uninitialised (?) until written."
+  }
+ },
+ {
+  "step": 5,
+  "line_number": 8,
+  "event": "call",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "4"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 0
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Call make",
+   "explanation": "make gets a new stack frame holding key = 4."
+  }
+ },
+ {
+  "step": 6,
+  "line_number": 9,
+  "event": "alloc",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "4"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8060"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 0
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "?",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "malloc reserves 24 bytes at 0x8060",
+   "explanation": "n now points to the new block. Its fields are uninitialised (?) until written."
+  }
+ },
+ {
+  "step": 7,
+  "line_number": 10,
+  "event": "assign",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "4"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8060"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 0
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "n->key = key;",
+   "explanation": "Changed n->key: ? → 4."
+  }
+ },
+ {
+  "step": 8,
+  "line_number": 11,
+  "event": "assign",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "4"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8060"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 0
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "n->left = n->right = NULL;",
+   "explanation": "Changed n->left: ? → NULL; n->right: ? → NULL."
+  }
+ },
+ {
+  "step": 9,
+  "line_number": 12,
+  "event": "return",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "4"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8060"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "0",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 0
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "return_value": "0x8060",
+  "annotation": {
+   "title": "make returns 0x8060",
+   "explanation": "make(key = 4, n = 0x8060) hands 0x8060 back to main. Its stack frame disappears and the caller continues with that value."
+  }
+ },
+ {
+  "step": 10,
+  "line_number": 20,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "1",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 1
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "h->array[h->size++] = make(4);",
+   "explanation": "Changed h->size: 0 → 1; [0x8020][0]: ? → 0x8060."
+  }
+ },
+ {
+  "step": 11,
+  "line_number": 8,
+  "event": "call",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "7"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "1",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 1
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Call make",
+   "explanation": "make gets a new stack frame holding key = 7."
+  }
+ },
+ {
+  "step": 12,
+  "line_number": 9,
+  "event": "alloc",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "7"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8090"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "1",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 1
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "?",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "?",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "malloc reserves 24 bytes at 0x8090",
+   "explanation": "n now points to the new block. Its fields are uninitialised (?) until written."
+  }
+ },
+ {
+  "step": 13,
+  "line_number": 10,
+  "event": "assign",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "7"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8090"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "1",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 1
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "?",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "n->key = key;",
+   "explanation": "Changed n->key: ? → 7."
+  }
+ },
+ {
+  "step": 14,
+  "line_number": 11,
+  "event": "assign",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "7"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8090"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "1",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 1
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "n->left = n->right = NULL;",
+   "explanation": "Changed n->left: ? → NULL; n->right: ? → NULL."
+  }
+ },
+ {
+  "step": 15,
+  "line_number": 12,
+  "event": "return",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "7"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x8090"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "1",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 1
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "return_value": "0x8090",
+  "annotation": {
+   "title": "make returns 0x8090",
+   "explanation": "make(key = 7, n = 0x8090) hands 0x8090 back to main. Its stack frame disappears and the caller continues with that value."
+  }
+ },
+ {
+  "step": 16,
+  "line_number": 21,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "h->array[h->size++] = make(7);",
+   "explanation": "Changed h->size: 1 → 2; [0x8020][1]: ? → 0x8090."
+  }
+ },
+ {
+  "step": 17,
+  "line_number": 8,
+  "event": "call",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "9"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Call make",
+   "explanation": "make gets a new stack frame holding key = 9."
+  }
+ },
+ {
+  "step": 18,
+  "line_number": 9,
+  "event": "alloc",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "9"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x80c0"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "?",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "?",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "?",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "malloc reserves 24 bytes at 0x80c0",
+   "explanation": "n now points to the new block. Its fields are uninitialised (?) until written."
+  }
+ },
+ {
+  "step": 19,
+  "line_number": 10,
+  "event": "assign",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "9"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x80c0"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "?",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "?",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "n->key = key;",
+   "explanation": "Changed n->key: ? → 9."
+  }
+ },
+ {
+  "step": 20,
+  "line_number": 11,
+  "event": "assign",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "9"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x80c0"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "n->left = n->right = NULL;",
+   "explanation": "Changed n->left: ? → NULL; n->right: ? → NULL."
+  }
+ },
+ {
+  "step": 21,
+  "line_number": 12,
+  "event": "return",
+  "depth": 2,
+  "call_stack": [
+   "main",
+   "make"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "key",
+    "type": "int",
+    "address": "0x7ffcfdf8",
+    "value": "9"
+   },
+   {
+    "frame": "make",
+    "frame_depth": 1,
+    "name": "n",
+    "type": "Node *",
+    "address": "0x7ffcfdf0",
+    "value": "0x80c0"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "return_value": "0x80c0",
+  "annotation": {
+   "title": "make returns 0x80c0",
+   "explanation": "make(key = 9, n = 0x80c0) hands 0x80c0 back to main. Its stack frame disappears and the caller continues with that value."
+  }
+ },
+ {
+  "step": 22,
+  "line_number": 22,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "3",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 3
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "h->array[h->size++] = make(9);",
+   "explanation": "Changed h->size: 2 → 3; [0x8020][2]: ? → 0x80c0."
+  }
+ },
+ {
+  "step": 23,
+  "line_number": 23,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "h->size--;",
+   "explanation": "Changed h->size: 3 → 2."
+  }
+ },
+ {
+  "step": 24,
+  "line_number": 24,
+  "event": "declare",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "bag",
+    "type": "Bag",
+    "address": "0x7ffcffd8",
+    "value": "?"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x7ffcffd8",
+    "type": "Bag",
+    "region": "stack",
+    "freed": false,
+    "label": "bag",
+    "fields": [
+     {
+      "name": "items",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "count",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcfff0"
+     }
+    ]
+   },
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   },
+   {
+    "id": "0x7ffcffd9",
+    "type": "int[6]",
+    "region": "stack",
+    "freed": false,
+    "label": "bag.items",
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffdc"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffe0"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffe4"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffe8"
+     },
+     {
+      "name": "[5]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffec"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Bag bag;",
+   "explanation": "New variable on the stack: bag = ?."
+  }
+ },
+ {
+  "step": 25,
+  "line_number": 25,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "bag",
+    "type": "Bag",
+    "address": "0x7ffcffd8",
+    "value": "?"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x7ffcffd8",
+    "type": "Bag",
+    "region": "stack",
+    "freed": false,
+    "label": "bag",
+    "fields": [
+     {
+      "name": "items",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "count",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcfff0"
+     }
+    ]
+   },
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   },
+   {
+    "id": "0x7ffcffd9",
+    "type": "int[6]",
+    "region": "stack",
+    "freed": false,
+    "label": "bag.items",
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "[1]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffdc"
+     },
+     {
+      "name": "[2]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffe0"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffe4"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffe8"
+     },
+     {
+      "name": "[5]",
+      "value": "?",
+      "pointer": false,
+      "address": "0x7ffcffec"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "bag.count = 0;",
+   "explanation": "This line ran without changing memory."
+  }
+ },
+ {
+  "step": 26,
+  "line_number": 26,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "bag",
+    "type": "Bag",
+    "address": "0x7ffcffd8",
+    "value": "{items={3, 1, 0, -1387491808, 32763, 1671427952}, count=1}"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x7ffcffd8",
+    "type": "Bag",
+    "region": "stack",
+    "freed": false,
+    "label": "bag",
+    "fields": [
+     {
+      "name": "items",
+      "value": "{3, 1, 0, -1387491808, 32763, 1671427952}",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "count",
+      "value": "1",
+      "pointer": false,
+      "address": "0x7ffcfff0"
+     }
+    ]
+   },
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   },
+   {
+    "id": "0x7ffcffd9",
+    "type": "int[6]",
+    "region": "stack",
+    "freed": false,
+    "label": "bag.items",
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "3",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "[1]",
+      "value": "1",
+      "pointer": false,
+      "address": "0x7ffcffdc"
+     },
+     {
+      "name": "[2]",
+      "value": "0",
+      "pointer": false,
+      "address": "0x7ffcffe0"
+     },
+     {
+      "name": "[3]",
+      "value": "-1387491808",
+      "pointer": false,
+      "address": "0x7ffcffe4"
+     },
+     {
+      "name": "[4]",
+      "value": "32763",
+      "pointer": false,
+      "address": "0x7ffcffe8"
+     },
+     {
+      "name": "[5]",
+      "value": "1671427952",
+      "pointer": false,
+      "address": "0x7ffcffec"
+     }
+    ],
+    "used": 1
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "bag.items[bag.count++] = 3;",
+   "explanation": "Changed bag: ? → {items={3, 1, 0, -1387491808, 32763, 1671427952}, count=1}."
+  }
+ },
+ {
+  "step": 27,
+  "line_number": 27,
+  "event": "assign",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "bag",
+    "type": "Bag",
+    "address": "0x7ffcffd8",
+    "value": "{items={3, 8, 0, -1387491808, 32763, 1671427952}, count=2}"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x7ffcffd8",
+    "type": "Bag",
+    "region": "stack",
+    "freed": false,
+    "label": "bag",
+    "fields": [
+     {
+      "name": "items",
+      "value": "{3, 8, 0, -1387491808, 32763, 1671427952}",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "count",
+      "value": "2",
+      "pointer": false,
+      "address": "0x7ffcfff0"
+     }
+    ]
+   },
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   },
+   {
+    "id": "0x7ffcffd9",
+    "type": "int[6]",
+    "region": "stack",
+    "freed": false,
+    "label": "bag.items",
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "3",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "[1]",
+      "value": "8",
+      "pointer": false,
+      "address": "0x7ffcffdc"
+     },
+     {
+      "name": "[2]",
+      "value": "0",
+      "pointer": false,
+      "address": "0x7ffcffe0"
+     },
+     {
+      "name": "[3]",
+      "value": "-1387491808",
+      "pointer": false,
+      "address": "0x7ffcffe4"
+     },
+     {
+      "name": "[4]",
+      "value": "32763",
+      "pointer": false,
+      "address": "0x7ffcffe8"
+     },
+     {
+      "name": "[5]",
+      "value": "1671427952",
+      "pointer": false,
+      "address": "0x7ffcffec"
+     }
+    ],
+    "used": 2
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "bag.items[bag.count++] = 8;",
+   "explanation": "Changed bag: {items={3, 1, 0, -1387491808, 32763, 1671427952}, count=1} → {items={3, 8, 0, -1387491808, 32763, 1671427952}, count=2}."
+  }
+ },
+ {
+  "step": 28,
+  "line_number": 28,
+  "event": "io",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "bag",
+    "type": "Bag",
+    "address": "0x7ffcffd8",
+    "value": "{items={3, 8, 0, -1387491808, 32763, 1671427952}, count=2}"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x7ffcffd8",
+    "type": "Bag",
+    "region": "stack",
+    "freed": false,
+    "label": "bag",
+    "fields": [
+     {
+      "name": "items",
+      "value": "{3, 8, 0, -1387491808, 32763, 1671427952}",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "count",
+      "value": "2",
+      "pointer": false,
+      "address": "0x7ffcfff0"
+     }
+    ]
+   },
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   },
+   {
+    "id": "0x7ffcffd9",
+    "type": "int[6]",
+    "region": "stack",
+    "freed": false,
+    "label": "bag.items",
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "3",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "[1]",
+      "value": "8",
+      "pointer": false,
+      "address": "0x7ffcffdc"
+     },
+     {
+      "name": "[2]",
+      "value": "0",
+      "pointer": false,
+      "address": "0x7ffcffe0"
+     },
+     {
+      "name": "[3]",
+      "value": "-1387491808",
+      "pointer": false,
+      "address": "0x7ffcffe4"
+     },
+     {
+      "name": "[4]",
+      "value": "32763",
+      "pointer": false,
+      "address": "0x7ffcffe8"
+     },
+     {
+      "name": "[5]",
+      "value": "1671427952",
+      "pointer": false,
+      "address": "0x7ffcffec"
+     }
+    ],
+    "used": 2
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "2 2\n",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Output: \"2 2\\n\"",
+   "explanation": "printf wrote to standard output."
+  }
+ },
+ {
+  "step": 29,
+  "line_number": 29,
+  "event": "return",
+  "depth": 1,
+  "call_stack": [
+   "main"
+  ],
+  "stack_vars": [
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "h",
+    "type": "Heap *",
+    "address": "0x7ffcfff8",
+    "value": "0x8000"
+   },
+   {
+    "frame": "main",
+    "frame_depth": 0,
+    "name": "bag",
+    "type": "Bag",
+    "address": "0x7ffcffd8",
+    "value": "{items={3, 8, 0, -1387491808, 32763, 1671427952}, count=2}"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0x7ffcffd8",
+    "type": "Bag",
+    "region": "stack",
+    "freed": false,
+    "label": "bag",
+    "fields": [
+     {
+      "name": "items",
+      "value": "{3, 8, 0, -1387491808, 32763, 1671427952}",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "count",
+      "value": "2",
+      "pointer": false,
+      "address": "0x7ffcfff0"
+     }
+    ]
+   },
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   },
+   {
+    "id": "0x7ffcffd9",
+    "type": "int[6]",
+    "region": "stack",
+    "freed": false,
+    "label": "bag.items",
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "3",
+      "pointer": false,
+      "address": "0x7ffcffd8"
+     },
+     {
+      "name": "[1]",
+      "value": "8",
+      "pointer": false,
+      "address": "0x7ffcffdc"
+     },
+     {
+      "name": "[2]",
+      "value": "0",
+      "pointer": false,
+      "address": "0x7ffcffe0"
+     },
+     {
+      "name": "[3]",
+      "value": "-1387491808",
+      "pointer": false,
+      "address": "0x7ffcffe4"
+     },
+     {
+      "name": "[4]",
+      "value": "32763",
+      "pointer": false,
+      "address": "0x7ffcffe8"
+     },
+     {
+      "name": "[5]",
+      "value": "1671427952",
+      "pointer": false,
+      "address": "0x7ffcffec"
+     }
+    ],
+    "used": 2
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "return_value": "0",
+  "annotation": {
+   "title": "main returns 0",
+   "explanation": "main is done. Its stack frame and local variables disappear; the caller continues."
+  }
+ },
+ {
+  "step": 30,
+  "line_number": 29,
+  "event": "return",
+  "depth": 0,
+  "call_stack": [],
+  "stack_vars": [],
+  "nodes": [
+   {
+    "id": "0x8000",
+    "type": "Heap",
+    "region": "heap",
+    "freed": false,
+    "size": 16,
+    "alloc_line": 16,
+    "count": 1,
+    "fields": [
+     {
+      "name": "size",
+      "value": "2",
+      "pointer": false,
+      "address": "0x8000"
+     },
+     {
+      "name": "capacity",
+      "value": "5",
+      "pointer": false,
+      "address": "0x8004"
+     },
+     {
+      "name": "array",
+      "value": "0x8020",
+      "pointer": true,
+      "address": "0x8008"
+     }
+    ]
+   },
+   {
+    "id": "0x8020",
+    "type": "Node *",
+    "region": "heap",
+    "freed": false,
+    "size": 40,
+    "alloc_line": 19,
+    "count": 5,
+    "fields": [
+     {
+      "name": "[0]",
+      "value": "0x8060",
+      "pointer": true,
+      "address": "0x8020"
+     },
+     {
+      "name": "[1]",
+      "value": "0x8090",
+      "pointer": true,
+      "address": "0x8028"
+     },
+     {
+      "name": "[2]",
+      "value": "0x80c0",
+      "pointer": true,
+      "address": "0x8030"
+     },
+     {
+      "name": "[3]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8038"
+     },
+     {
+      "name": "[4]",
+      "value": "?",
+      "pointer": true,
+      "address": "0x8040"
+     }
+    ],
+    "used": 2
+   },
+   {
+    "id": "0x8060",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "4",
+      "pointer": false,
+      "address": "0x8060"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8068"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8070"
+     }
+    ]
+   },
+   {
+    "id": "0x8090",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "7",
+      "pointer": false,
+      "address": "0x8090"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x8098"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80a0"
+     }
+    ]
+   },
+   {
+    "id": "0x80c0",
+    "type": "Node",
+    "region": "heap",
+    "freed": false,
+    "size": 24,
+    "alloc_line": 9,
+    "count": 1,
+    "fields": [
+     {
+      "name": "key",
+      "value": "9",
+      "pointer": false,
+      "address": "0x80c0"
+     },
+     {
+      "name": "left",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80c8"
+     },
+     {
+      "name": "right",
+      "value": "NULL",
+      "pointer": true,
+      "address": "0x80d0"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "0x8000",
+    "field": "array",
+    "to": "0x8020"
+   },
+   {
+    "from": "0x8020",
+    "field": "[0]",
+    "to": "0x8060"
+   },
+   {
+    "from": "0x8020",
+    "field": "[1]",
+    "to": "0x8090"
+   },
+   {
+    "from": "0x8020",
+    "field": "[2]",
+    "to": "0x80c0"
+   },
+   {
+    "from": "0x8060",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8060",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x8090",
+    "field": "right",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "left",
+    "to": null
+   },
+   {
+    "from": "0x80c0",
+    "field": "right",
+    "to": null
+   }
+  ],
+  "cursors": [],
+  "stdout_delta": "",
+  "stdin_delta": "",
+  "annotation": {
+   "title": "Program finished",
+   "explanation": "main has returned. Heap blocks that were never freed are still listed: those are leaks."
+  }
+ }
+]

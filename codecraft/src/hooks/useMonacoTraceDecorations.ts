@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type * as Monaco from 'monaco-editor';
-import type { Diagnostic } from '@/lib/types';
+import type { Diagnostic, SelectionRange } from '@/lib/types';
 import { diagnosticsToMarkers, traceDecorations } from '@/src/utils/editorDiagnostics';
 
 type EditorApi = {
@@ -11,8 +11,8 @@ type EditorApi = {
 };
 
 /**
- * Paints execution-line, breakpoint, and compiler markers.
- * Depends on the trace and diagnostics, not on each keystroke.
+ * Paints execution-line, breakpoint, selection-focus, and compiler markers.
+ * Depends on the trace, active selection, and diagnostics, not on each keystroke.
  */
 export function useMonacoTraceDecorations(
   api: EditorApi | null,
@@ -20,15 +20,17 @@ export function useMonacoTraceDecorations(
   hint: string | undefined,
   breakpoints: number[],
   diagnostics: Diagnostic[],
+  selectionRange?: SelectionRange | null,
 ) {
   const collection = useRef<Monaco.editor.IEditorDecorationsCollection | null>(null);
   const owner = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
-  const latest = useRef({ stepLine, hint, breakpoints, diagnostics });
-  latest.current = { stepLine, hint, breakpoints, diagnostics };
+  const latest = useRef({ stepLine, hint, breakpoints, diagnostics, selectionRange });
+  latest.current = { stepLine, hint, breakpoints, diagnostics, selectionRange };
   const breakpointKey = breakpoints.join(',');
   const diagnosticKey = diagnostics
     .map((item) => `${item.line}:${item.severity}:${item.token}:${item.message}`)
     .join('|');
+  const selectionKey = selectionRange ? `${selectionRange.startLine}:${selectionRange.endLine}` : '';
 
   useEffect(() => {
     if (!api) return;
@@ -47,9 +49,9 @@ export function useMonacoTraceDecorations(
       collection.current = api.editor.createDecorationsCollection();
     }
     collection.current.set(
-      traceDecorations(api.monaco, model, current.stepLine, current.hint, current.breakpoints),
+      traceDecorations(api.monaco, model, current.stepLine, current.hint, current.breakpoints, current.selectionRange),
     );
-  }, [api, stepLine, hint, breakpointKey, diagnosticKey]);
+  }, [api, stepLine, hint, breakpointKey, diagnosticKey, selectionKey]);
 
   useEffect(() => {
     if (!api || stepLine < 1) return;

@@ -144,6 +144,18 @@ class ArraysAndQueues(unittest.TestCase):
         arr = next(n for n in last["nodes"] if n["region"] == "heap" and n["fields"][0]["name"] == "[0]")
         cursors = {c["name"]: c["index"] for c in last["cursors"] if c["array"] == arr["id"]}
         self.assertEqual(cursors, {"front": 1, "rear": 2})
+        self.assertNotIn("used", arr)  # a queue keeps front..rear as its live range
+
+    def test_owner_size_field_gives_the_array_its_live_count(self) -> None:
+        payload = traced("heap_used.c")
+        self.assertEqual(stdout_of(payload), "2 2\n")
+        last = payload["frames"][-2]
+        heap_arr = next(n for n in last["nodes"] if n["region"] == "heap" and len(n["fields"]) == 5)
+        self.assertEqual(heap_arr["used"], 2)  # size went 3 -> 2; cell [2] still holds a stale pointer
+        self.assertTrue(heap_arr["fields"][2]["pointer"] and heap_arr["fields"][2]["value"] not in ("NULL", "?"))
+        items = next(n for n in last["nodes"] if n.get("label") == "bag.items")
+        self.assertEqual(items["used"], 2)
+        self.assertTrue(all("used" not in n for n in last["nodes"] if n.get("label") == "q.items"))
 
 
 class Trees(unittest.TestCase):
@@ -243,5 +255,137 @@ class RuntimeBehaviour(unittest.TestCase):
         self.assertNotIn("internal", payload)
 
 
+class ProblemFindings(unittest.TestCase):
+    """What the Problems tab explains: the cause of a run-time mistake, and GCC's corrections."""
+
+    def run_main(self, body: str, before: str = "") -> Json:
+        return trace_program("#include <stdio.h>\n#include <stdlib.h>\n%sint main(void) {\n%s\nreturn 0;\n}\n" % (before, body), "")
+
+    def findings(self, body: str, before: str = "") -> List[str]:
+        return [f["ub_warning"] for f in self.run_main(body, before)["frames"] if f.get("ub_warning")]
+
+    def test_index_past_the_end(self) -> None:
+        found = self.findings("int a[3] = {1, 2, 3}; int s = 0;\nfor (int i = 0; i <= 3; i++)\ns += a[i];")
+        self.assertIn("Index 3 is outside the array 'a' (valid: 0 to 2)", found)
+
+    def test_address_one_past_the_end_is_allowed(self) -> None:
+        self.assertEqual(self.findings("int a[3] = {1, 2, 3}; int s = 0;\nfor (int *p = a; p < &a[3]; p++)\ns += *p;"), [])
+
+    def test_null_pointer_is_named_on_the_crash(self) -> None:
+        payload = self.run_main("struct N *n = malloc(sizeof *n);\nn->next = NULL;\nn->next->v = 1;", "struct N { int v; struct N *next; };\n")
+        last = payload["frames"][-1]
+        self.assertEqual(last["checkpoint_tag"], "crash:SIGSEGV")
+        self.assertEqual(last["ub_warning"], "Following the NULL pointer 'n->next'")
+
+    def test_write_after_free(self) -> None:
+        self.assertIn("Using freed memory through 'p'", self.findings("int *p = malloc(8);\nfree(p);\np[0] = 4;"))
+
+    def test_stopped_runs_say_which_limit(self) -> None:
+        self.assertEqual(traced("infinite_loop.c")["frames"][-1]["checkpoint_tag"], "limit:steps")
+        payload = self.run_main("f(1);", "int f(int n) { return n + f(n + 1); }\n")
+        self.assertEqual(payload["frames"][-1]["checkpoint_tag"], "limit:depth")
+
+    def test_linker_errors_are_diagnostics(self) -> None:
+        payload = trace_program("int helper(int);\nint main(void) {\n    return helper(2);\n}\n", "")
+        self.assertFalse(payload["success"])
+        self.assertIn((3, "undefined reference to 'helper'"), [(d["line"], d["message"]) for d in payload["diagnostics"]])
+
+    def test_compiler_correction_is_passed_on(self) -> None:
+        payload = self.run_main('Printf("hi");')
+        self.assertIn('printf("hi");', [(d.get("suggestion") or "").strip() for d in payload["diagnostics"]])
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class UninitializedState(unittest.TestCase):
+    """init_state on every variable and slot, ub_warning on reads of unwritten or freed memory."""
+
+    def setUp(self) -> None:
+        self.payload = traced("uninit_reads.c")
+        self.assertTrue(self.payload["success"], self.payload.get("error"))
+        self.frames = self.payload["frames"]
+
+    def warnings(self) -> List[tuple]:
+        return [(f["line_number"], f["ub_warning"]) for f in self.frames if f.get("ub_warning")]
+
+    def test_every_variable_and_slot_has_an_init_state(self) -> None:
+        for frame in self.frames:
+            for v in frame["stack_vars"]:
+                self.assertIn(v["init_state"], ("initialized", "uninitialized"))
+            for node in frame["nodes"]:
+                for f in node["fields"]:
+                    self.assertIn(f["init_state"], ("initialized", "uninitialized", "freed"))
+
+    def test_a_local_without_a_value_is_uninitialized_until_written(self) -> None:
+        states = [next(v["init_state"] for v in f["stack_vars"] if v["name"] == "total")
+                  for f in self.frames if any(v["name"] == "total" for v in f["stack_vars"])]
+        self.assertEqual(states[0], "uninitialized")
+        self.assertEqual(states[-1], "initialized")
+
+    def test_fresh_malloc_fields_are_uninitialized(self) -> None:
+        alloc = next(f for f in self.frames if f["line_number"] == 12)
+        node = next(n for n in alloc["nodes"] if n["region"] == "heap")
+        self.assertEqual({f["name"]: f["init_state"] for f in node["fields"]}, {"data": "uninitialized", "next": "uninitialized"})
+
+    def test_reads_of_uninitialized_or_freed_memory_are_warned_not_fatal(self) -> None:
+        warnings = self.warnings()
+        self.assertIn((15, "Reading uninitialized variable 'total'"), warnings)
+        self.assertIn((17, "Reading uninitialized heap memory 'n->data'"), warnings)
+        self.assertIn((23, "Reading freed memory 'n->next'"), warnings)
+        # Initialized reads (count, copy, i, total after `total = 5`) never warn.
+        self.assertFalse([w for w in warnings if w[0] in (11, 18, 19, 20)])
+        self.assertEqual(self.frames[-1]["event"], "return")
+
+
+class FunctionSignatures(unittest.TestCase):
+    """`--describe`: what sample data each parameter needs, to run one function on its own."""
+
+    def test_parameter_shapes(self) -> None:
+        from tracer.cli import describe_program
+        payload = describe_program(os.path.join(PROGRAMS, "signatures.c"))
+        self.assertTrue(payload["success"], payload.get("error"))
+        kinds = {f["name"]: [(p["name"], p["kind"]) for p in f["params"]] for f in payload["functions"]}
+        self.assertEqual(kinds["sum"], [("head", "list")])
+        self.assertEqual(kinds["height"], [("root", "tree")])
+        self.assertEqual(kinds["bubble"], [("a", "array"), ("n", "int")])
+        self.assertEqual(kinds["len"], [("s", "string")])
+        self.assertEqual(kinds["avg"], [("x", "float"), ("c", "char"), ("k", "int")])
+        self.assertEqual(kinds["walk"], [("d", "dlist"), ("pp", "list")])
+        walk = next(f for f in payload["functions"] if f["name"] == "walk")
+        self.assertTrue(walk["params"][1]["ref"])
+        tree = next(f for f in payload["functions"] if f["name"] == "height")["params"][0]
+        self.assertEqual((tree["key"], tree["struct"]), ("key", "struct Tree"))
+
+
+class AutoSeededInput(unittest.TestCase):
+    """`--auto-seed`: reads with no stdin get sample values; `--select-lines` reports the window."""
+
+    def test_scanf_gets_sample_values(self) -> None:
+        with open(os.path.join(PROGRAMS, "read_counted.c"), encoding="utf-8") as handle:
+            payload = trace_program(handle.read(), "", auto_seed=True, select_lines=(9, 10))
+        self.assertTrue(payload["success"], payload.get("error"))
+        self.assertNotIn("needsInput", payload)
+        self.assertTrue(payload["autoSeeded"])
+        # The count comes first, then that many items, then the word.
+        self.assertEqual(payload["mockStdin"], "5\n3\n8\n1\n4\n7\nhello\n")
+        self.assertEqual(payload["seedSummary"], "stdin = 5 3 8 1 4 7 hello")
+        self.assertEqual(stdout_of(payload), "hello 23\n")
+        window = payload["window"]
+        lines = [step["line"] for step in payload["trace"]]
+        self.assertEqual((lines[window["start"]], lines[window["end"]]), (9, 10))
+        self.assertFalse([l for l in lines[:window["start"]] if l in (9, 10)])
+
+    def test_endless_reads_stop_at_end_of_input(self) -> None:
+        source = "#include <stdio.h>\nint main(void) {\n    int x, s = 0;\n    while (scanf(\"%d\", &x) == 1) {\n        s += x;\n    }\n    return s;\n}\n"
+        payload = trace_program(source, "", auto_seed=True)
+        self.assertTrue(payload["success"], payload.get("error"))
+        self.assertNotIn("needsInput", payload)
+        self.assertEqual(len(payload["mockStdin"].split()), 8)
+
+    def test_typed_input_is_left_alone(self) -> None:
+        with open(os.path.join(PROGRAMS, "read_counted.c"), encoding="utf-8") as handle:
+            payload = trace_program(handle.read(), "1\n", auto_seed=True)
+        self.assertTrue(payload["needsInput"])
+        self.assertNotIn("autoSeeded", payload)

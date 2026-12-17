@@ -5,6 +5,7 @@ import type { MentorChat } from '@/hooks/useMentorChat';
 import { useListening } from '@/hooks/useListening';
 import { useVoiceQuota } from '@/hooks/useVoiceQuota';
 import { MENTOR_SUGGESTIONS } from '@/lib/mock-data';
+import type { SelectionRange } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -14,12 +15,14 @@ type Props = {
   speaking: boolean;
   /** Called when the student starts talking: stop Alex's voice and pause playback (barge-in). */
   onListenStart: () => void;
+  selectionRange?: SelectionRange | null;
+  passLabel?: string | null;
 };
 
 /** Delay before hands-free mode reopens the mic after Alex finishes, so his voice is not picked up. */
 const REOPEN_MS = 400;
 
-export function MentorPane({ chat, voice, speaking, onListenStart }: Props) {
+export function MentorPane({ chat, voice, speaking, onListenStart, selectionRange, passLabel }: Props) {
   const [draft, setDraft] = useState('');
   const [handsFree, setHandsFree] = useState(false);
   const end = useRef<HTMLDivElement>(null);
@@ -71,6 +74,12 @@ export function MentorPane({ chat, voice, speaking, onListenStart }: Props) {
             ? 'Gemini is unavailable, so answers come from the current step.'
             : 'Talk or type to Alex. He sees the memory on screen and remembers the conversation.'}
         </div>
+        {selectionRange && (
+          <div className="rounded-md border border-gold/30 bg-gold/10 px-2.5 py-1.5 font-mono text-[11.5px] text-gold">
+            Focused on {selectionRange.startLine === selectionRange.endLine ? `Line ${selectionRange.startLine}` : `Lines ${selectionRange.startLine}–${selectionRange.endLine}`}
+            {passLabel ? ` • ${passLabel}` : ''}
+          </div>
+        )}
         {voice && (
           <div className="rounded-md border border-gold/25 bg-gold/5 px-2.5 py-1.5 text-[12px] text-gold">
             Voice is on. Alex speaks his answers, and steps are narrated as they play. Talking to Alex pauses the animation.

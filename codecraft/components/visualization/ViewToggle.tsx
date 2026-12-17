@@ -4,7 +4,7 @@ import { Network, Share2, Sparkles, type LucideIcon } from 'lucide-react';
 import type { ViewMode } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-export const glass = 'rounded-lg border border-line bg-surface/90 shadow-lg shadow-black/30 backdrop-blur';
+export const glass = 'rounded-lg border border-stage-line bg-stage-card/90 shadow-lg shadow-black/30 backdrop-blur';
 
 const VIEWS: { id: ViewMode; label: string; icon: LucideIcon; hint: string }[] = [
   { id: 'auto', label: 'Auto', icon: Sparkles, hint: 'Detect arrays, lists, trees and graphs and lay each one out its own way' },

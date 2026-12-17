@@ -70,7 +70,7 @@ def in_user(frame):
     if not name or name.startswith("__"):
         return False
     base = frame_file(frame)
-    return bool(base) and base == USER_BASE
+    return bool(base) and base in (USER_BASE, "user_code.c")
 
 def read_stdout(flush):
     if flush:

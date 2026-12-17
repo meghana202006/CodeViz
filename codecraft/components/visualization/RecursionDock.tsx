@@ -59,7 +59,7 @@ export function RecursionDock({
   return (
     <section
       className={cn(
-        'relative flex shrink-0 flex-col border-t border-line bg-surface/60',
+        'relative flex shrink-0 flex-col border-t border-stage-line bg-stage-card/60',
         !resizing && 'transition-[flex-basis] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
       )}
       style={{ flexBasis: open ? `${(height * 100).toFixed(2)}%` : BAR_H }}
@@ -79,12 +79,12 @@ export function RecursionDock({
           onClick={() => onOpenChange(!open)}
           aria-expanded={open}
           aria-controls="recursion-sheet"
-          className="flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium text-ink hover:bg-surface-hover"
+          className="flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium text-ink hover:bg-stage-raised"
           title={open ? 'Hide the recursion tree' : 'Show the recursion tree'}
         >
           <Network className="h-3.5 w-3.5 text-gold" />
           Recursion
-          <span className="rounded-full border border-line-strong px-1.5 font-mono text-[10.5px] leading-[16px] text-ink-muted">
+          <span className="rounded-full border border-stage-edge px-1.5 font-mono text-[10.5px] leading-[16px] text-ink-muted">
             depth <span className="text-gold">{depth}</span>
           </span>
         </button>
@@ -101,9 +101,9 @@ export function RecursionDock({
                   layout
                   // The running call never truncates; older calls give way first.
                   className={cn('flex items-center gap-1', last || i === 0 || 'gap' in crumb ? 'shrink-0' : 'min-w-[3.25rem] shrink')}
-                  initial={{ opacity: 0, x: 14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, y: 8, transition: { duration: 0.18 } }}
+                  initial={{ x: 14 }}
+                  animate={{ x: 0 }}
+                  exit={{ scale: 0, transition: { duration: 0.18 } }}
                   transition={SPRING}
                 >
                   {i > 0 && <span aria-hidden className="text-ink-dim">›</span>}
@@ -137,13 +137,13 @@ export function RecursionDock({
           type="button"
           onClick={() => onOpenChange(!open)}
           aria-label={open ? 'Hide recursion tree' : 'Show recursion tree'}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-ink-muted hover:bg-surface-hover hover:text-ink"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-ink-muted hover:bg-stage-raised hover:text-ink"
         >
           <ChevronUp className={cn('h-4 w-4 transition-transform duration-300', open && 'rotate-180')} />
         </button>
       </div>
 
-      <div id="recursion-sheet" className="min-h-0 flex-1 border-t border-line" hidden={!open}>
+      <div id="recursion-sheet" className="min-h-0 flex-1 border-t border-stage-line" hidden={!open}>
         {open && <RecursionStage frames={frames} tree={tree} index={index} speed={speed} compact />}
       </div>
     </section>

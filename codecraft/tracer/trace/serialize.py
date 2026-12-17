@@ -16,6 +16,20 @@ Json = Dict[str, Any]
 CURSOR_NAMES = {"i", "j", "k", "lo", "hi", "low", "high", "mid", "front", "rear", "top", "start", "end", "idx", "pos", "head", "tail", "size", "count"}
 INDEX_ONLY = CURSOR_NAMES - {"head", "tail", "size", "count"}
 HEX = re.compile(r"^0x[0-9a-f]+$")
+# Fields of a struct that say how many cells of the one array it owns are in use (`mh->size`).
+SIZE_NAMES = ("size", "count", "n", "len", "length", "used")
+
+
+def _used_count(fields: List[Json], name_key: str, value_key: str, cells: int) -> Optional[int]:
+    """The owner's size-like int field, when it fits the array: cells [0, used) are live.
+    Queues and stacks (front/rear/top) keep their own live range, so they get none."""
+    if any(f[name_key] in ("front", "rear", "top") for f in fields):
+        return None
+    for name in SIZE_NAMES:
+        for f in fields:
+            if f[name_key] == name and re.fullmatch(r"\d+", f[value_key]) and int(f[value_key]) <= cells:
+                return int(f[value_key])
+    return None
 
 
 def parse_lines(text: str) -> Tuple[List[Json], Json]:
@@ -108,6 +122,17 @@ def _indexed_pairs(source: str) -> set:
     return pairs
 
 
+def _init_state(value: str, freed: bool = False) -> str:
+    """The runtime prints "?" for bytes nobody wrote (a local without an initializer, fresh malloc)."""
+    if freed:
+        return "freed"
+    return "uninitialized" if value == "?" else "initialized"
+
+
+def _field(f: Json, freed: bool = False) -> Json:
+    return {"name": f["n"], "value": f["v"], "pointer": bool(f["p"]), "address": f["a"], "init_state": _init_state(f["v"], freed)}
+
+
 def build_frames(records: List[Json], stdout: bytes, source: str = "", stdin: bytes = b"") -> List[Json]:
     indexed = _indexed_pairs(source)
     frames: List[Json] = []
@@ -126,17 +151,17 @@ def build_frames(records: List[Json], stdout: bytes, source: str = "", stdin: by
                 depth += 1
             for var in frame.get("vars", []):
                 stack_vars.append({"frame": fn, "frame_depth": depth if fn != "global" else -1, "name": var["n"],
-                                   "type": var["t"], "address": var["a"], "value": var["v"]})
+                                   "type": var["t"], "address": var["a"], "value": var["v"], "init_state": _init_state(var["v"])})
                 if "fields" in var:
                     nodes.append({
                         "id": var["a"], "type": var["t"], "region": _region(fn), "freed": False, "label": var["n"],
-                        "fields": [{"name": f["n"], "value": f["v"], "pointer": bool(f["p"]), "address": f["a"]} for f in var["fields"]],
+                        "fields": [_field(f) for f in var["fields"]],
                     })
         for block in rec.get("heap", []):
             nodes.append({
                 "id": block["a"], "type": block["type"] or "void", "region": "heap", "freed": bool(block["freed"]),
                 "size": block["size"], "alloc_line": block["line"], "count": block.get("count", 1),
-                "fields": [{"name": f["n"], "value": f["v"], "pointer": bool(f["p"]), "address": f["a"]} for f in block["fields"]],
+                "fields": [_field(f, bool(block["freed"])) for f in block["fields"]],
             })
 
         # Arrays inside structs (q.items in a queue) become their own cell nodes, with the struct's
@@ -147,6 +172,8 @@ def build_frames(records: List[Json], stdout: bytes, source: str = "", stdin: by
         taken = {node["id"] for node in nodes}
         for raw, region, owner_label in raw_sources:
             ints = [(f["n"], int(f["v"])) for f in raw["fields"] if f["n"] in INDEX_ONLY and re.fullmatch(r"-?\d+", f["v"])]
+            # A size field is only unambiguous when the struct owns exactly one array.
+            only_array = sum(1 for f in raw["fields"] if f.get("elems")) == 1
             for f in raw["fields"]:
                 if not f.get("elems") or not HEX.match(f["a"]):
                     continue
@@ -159,8 +186,12 @@ def build_frames(records: List[Json], stdout: bytes, source: str = "", stdin: by
                 nodes.append({
                     "id": cid, "type": f.get("t", "array"), "region": region, "freed": False,
                     "label": f"{owner}.{f['n']}", "_index_name": f["n"],
-                    "fields": [{"name": f"[{i}]", "value": e["v"], "pointer": bool(e["p"]), "address": e["a"]} for i, e in enumerate(f["elems"])],
+                    "fields": [{"name": f"[{i}]", "value": e["v"], "pointer": bool(e["p"]), "address": e["a"], "init_state": _init_state(e["v"])}
+                               for i, e in enumerate(f["elems"])],
                 })
+                used = _used_count(raw["fields"], "n", "v", len(f["elems"])) if only_array else None
+                if used is not None:
+                    nodes[-1]["used"] = used
                 struct_index[cid] = ints
 
         resolve = _resolver(nodes)
@@ -191,6 +222,13 @@ def build_frames(records: List[Json], stdout: bytes, source: str = "", stdin: by
             if ints:
                 struct_index.setdefault(target["id"], []).extend(ints)
                 owned_name.setdefault(target["id"], edge["field"])
+            arrays_held = [e for e in edges if e["from"] == owner_node["id"] and e["to"] in by_id
+                           and by_id[e["to"]]["region"] == "heap"
+                           and all(re.fullmatch(r"\[\d+\]", f["name"]) for f in by_id[e["to"]]["fields"] or [{"name": ""}])]
+            if len(arrays_held) == 1 and "used" not in target:
+                used = _used_count(owner_node["fields"], "name", "value", len(target["fields"]))
+                if used is not None:
+                    target["used"] = used
 
         cursors: List[Json] = []
         top_frame = rec.get("frames", [{}])[-1].get("fn") if rec.get("frames") else None
@@ -250,6 +288,8 @@ def build_frames(records: List[Json], stdout: bytes, source: str = "", stdin: by
             frame["checkpoint_tag"] = tag
         if isinstance(rec.get("ret"), str) and rec["ret"]:
             frame["return_value"] = rec["ret"]
+        if rec.get("ub"):
+            frame["ub_warning"] = rec["ub"]
         if rec.get("error"):
             kind, _, line = rec["error"].partition("@")
             frame["issue"] = {"kind": kind, "line": int(line or 0)}
@@ -400,6 +440,7 @@ def collapse(frames: List[Json]) -> List[Json]:
             and prev["event"] in ("loop", "branch")
             and not frame["stdout_delta"]
             and not frame.get("checkpoint_tag")
+            and not frame.get("ub_warning")
             and _values(frame) == _values(prev)
             and _field_values(frame) == _field_values(prev)
         )

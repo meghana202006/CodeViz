@@ -52,6 +52,7 @@ export const PRESET_LIST: PresetMeta[] = [
   { id: 'tree', label: 'BST insert', group: 'Trees', blurb: 'Smaller left, larger right', view: 'auto' },
   { id: 'bst-inorder', label: 'BST inorder traversal', group: 'Trees', blurb: 'Recursion prints sorted keys', view: 'auto' },
   { id: 'avl', label: 'AVL rotations', group: 'Trees', blurb: 'Rebalance with left/right rotations', view: 'auto' },
+  { id: 'huffman', label: 'Huffman coding', group: 'Trees', blurb: 'Merge the two smallest, put the tree back', view: 'auto' },
 
   { id: 'factorial', label: 'Factorial', group: 'Recursion', blurb: 'Calls stack up, products come back', view: 'auto' },
   { id: 'fibonacci', label: 'Fibonacci', group: 'Recursion', blurb: 'Each call branches into two', view: 'auto' },

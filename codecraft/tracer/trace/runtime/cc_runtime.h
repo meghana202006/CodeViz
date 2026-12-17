@@ -48,6 +48,9 @@ void __cc_scope_exit(int *mark);
 int __cc_local(const char *name, void *addr, int type, int has_init);
 int __cc_global(const char *name, void *addr, int type);
 void __cc_checkpoint(const char *tag);
+int __cc_read(const void *addr, size_t size, const char *label);
+int __cc_bounds(const void *base, long long index, size_t elem, size_t extent, int slack, const char *label);
+int __cc_deref(const void *ptr, int freed, const char *label);
 void __cc_ret_value(int cls, const void *p, size_t size);
 
 void *__cc_malloc(size_t n, int line);

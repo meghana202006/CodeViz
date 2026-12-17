@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import type { TraceFrame } from '@/lib/trace';
-import type { Step } from '@/lib/types';
+import type { SelectionRange, Step } from '@/lib/types';
 import { describeChanges } from '@/src/utils/stepFacts';
+import type { ProjectedFrame } from '@/src/utils/stepFrames';
 
 /**
  * Human narration lines for a trace, written by Gemini (/api/narrate) in windows of 16 steps
@@ -15,11 +16,18 @@ const WAIT_MS = 2_500;
 
 type Script = { lines: Map<number, string>; windows: Map<number, Promise<void>> };
 
-export function useNarrationScript(steps: Step[], frames: TraceFrame[], code: string, structures: string[], enabled: boolean) {
+export function useNarrationScript(
+  steps: Step[],
+  frames: TraceFrame[],
+  code: string,
+  structures: string[],
+  enabled: boolean,
+  selectionRange?: SelectionRange | null,
+) {
   const scripts = useRef(new WeakMap<Step[], Script>());
   const [, setVersion] = useState(0);
-  const latest = useRef({ frames, code, structures });
-  latest.current = { frames, code, structures };
+  const latest = useRef({ frames, code, structures, selectionRange });
+  latest.current = { frames, code, structures, selectionRange };
 
   const scriptFor = useCallback((list: Step[]) => {
     let script = scripts.current.get(list);
@@ -35,20 +43,23 @@ export function useNarrationScript(steps: Step[], frames: TraceFrame[], code: st
     const start = Math.floor(index / WINDOW) * WINDOW;
     const existing = script.windows.get(start);
     if (existing) return existing;
-    const { frames: allFrames, code: source, structures: kinds } = latest.current;
+    const { frames: allFrames, code: source, structures: kinds, selectionRange: activeSelection } = latest.current;
     const lines = source.split('\n');
     const body = {
       code: source,
       structures: kinds,
+      ...(activeSelection ? { selectionRange: activeSelection, selectedText: activeSelection.selectedText } : {}),
       steps: list.slice(start, start + WINDOW).map((step, offset) => {
         const at = start + offset;
+        const frame = allFrames[at] as ProjectedFrame | undefined;
         return {
           index: at,
           line: step.line,
           source: (lines[step.line - 1] ?? '').trim(),
-          event: allFrames[at]?.event ?? '',
+          event: frame?.event ?? '',
           title: step.title,
-          facts: [step.detail, ...describeChanges(allFrames[at], allFrames[at - 1])].filter(Boolean).slice(0, 8),
+          facts: [step.detail, ...describeChanges(frame, allFrames[at - 1])].filter(Boolean).slice(0, 8),
+          ...(typeof frame?.passIndex === 'number' ? { passIndex: frame.passIndex, totalPasses: frame.totalPasses } : {}),
         };
       }),
     };

@@ -4,6 +4,8 @@
  * returns null.
  */
 
+import { sampleString, stringBuffer } from '@/lib/seedDriver';
+
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export function geminiKey(): string | null {
@@ -186,4 +188,231 @@ export async function generateSpeech(text: string): Promise<Buffer | null> {
     if (!limited) return null;
   }
   return null;
+}
+
+export type SynthesizedHarness = {
+  mode: 'helper_driver' | 'wrap_in_main';
+  preamble: string;
+  driver: string;
+};
+
+const HARNESS_SYSTEM = `You are a C11 build-harness generator for an interactive memory visualizer.
+Given extracted C definitions (includes/typedefs/structs) and a user-selected C snippet that lacks main() or cannot compile standalone:
+1. If the snippet defines one or more complete functions (e.g. a helper like Node* reverse(Node* head)), choose mode "helper_driver", leave preamble empty, and write a minimal compilable int main(void) in driver that creates realistic sample data (such as 3 heap nodes or a small array) and calls the snippet's function.
+2. If the snippet is raw statements/loops without a function signature, choose mode "wrap_in_main", put minimal variable/data initialization needed for the snippet to compile in preamble, and put cleanup / "return 0;" in driver.
+Rules:
+- Do NOT repeat the definitions or the snippet itself inside preamble or driver.
+- Keep sample data small (3 to 5 elements) so the execution trace is crisp.
+- Strings must suit what the function does with them (an infix expression like "a+b*(c-d)" for infix-to-postfix, a postfix one like "23+4*" for evaluation, brackets for a balance check), never a placeholder word.
+- A string the function writes into (an output such as postfix, result or dest) is a char array with room to spare, e.g. char out[64] = "";.
+- Must compile cleanly under GCC -std=c11 with standard headers (<stdio.h>, <stdlib.h>, <string.h>, <stdbool.h>).`;
+
+const HARNESS_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    mode: { type: 'STRING', enum: ['helper_driver', 'wrap_in_main'] },
+    preamble: { type: 'STRING' },
+    driver: { type: 'STRING' },
+  },
+  required: ['mode', 'preamble', 'driver'],
+};
+
+function findStructBody(typeName: string, sources: string): string | null {
+  const bare = typeName.replace(/^struct\s+/, '').trim();
+  if (!bare) return null;
+  const escaped = bare.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Match `typedef struct X? { ... } bare;` or `struct bare { ... };`
+  const typedefRe = new RegExp(`typedef\\s+struct\\b[^{;]*\\{([\\s\\S]*?)\\}\\s*${escaped}\\s*;`);
+  const structRe = new RegExp(`struct\\s+${escaped}\\s*\\{([\\s\\S]*?)\\}\\s*;`);
+  return typedefRe.exec(sources)?.[1] ?? structRe.exec(sources)?.[1] ?? null;
+}
+
+function firstScalarField(structBody: string): string | null {
+  for (const line of structBody.split(';')) {
+    const clean = line.trim();
+    if (!clean || clean.includes('*') || clean.includes('[')) continue;
+    const match = /\b(?:int|long|short|float|double|char|size_t)\s+([A-Za-z_]\w*)$/.exec(clean);
+    if (match) return match[1];
+  }
+  return null;
+}
+
+function buildArgSetup(paramsRaw: string, sources: string): { setupLines: string[]; args: string[] } | null {
+  const params = paramsRaw.split(',').map((p) => p.trim()).filter(Boolean);
+  const setupLines: string[] = [];
+  const args: string[] = [];
+  let lastArrayLen: number | null = null;
+  let afterString = false;
+  const inputStrings: string[] = [];
+  const strings: { line: number; varName: string; value: string; output: boolean }[] = [];
+
+  for (let i = 0; i < params.length; i += 1) {
+    const param = params[i];
+    // Array parameter like `int arr[]` or `int a[10]`
+    const arrMatch = /^(?:const\s+)?([A-Za-z_][\w\s]*?)\s+([A-Za-z_]\w*)\s*\[[^\]]*\]$/.exec(param);
+    if (arrMatch) {
+      const baseType = arrMatch[1].trim();
+      const varName = `arg_${i}`;
+      setupLines.push(`  ${baseType} ${varName}[] = {10, 20, 30, 40};`);
+      args.push(varName);
+      lastArrayLen = 4;
+      continue;
+    }
+
+    // Pointer parameter like `Node* head`, `struct Node *root`, `int *arr`
+    const ptrMatch = /^(?:const\s+)?([A-Za-z_][\w\s]*?)\s*\*+\s*([A-Za-z_]\w*)$/.exec(param);
+    if (ptrMatch) {
+      const baseType = ptrMatch[1].trim();
+      const varName = `arg_${i}`;
+      if (/\bchar$/.test(baseType)) {
+        const sample = sampleString(ptrMatch[2], param, afterString);
+        if (!sample.output) inputStrings.push(sample.value);
+        // Declared once every input string is known, so an output buffer can fit them.
+        strings.push({ line: setupLines.length, varName, ...sample });
+        setupLines.push('');
+        args.push(varName);
+        afterString = true;
+        continue;
+      }
+      if (/^(?:int|long|short|float|double|size_t)$/.test(baseType)) {
+        setupLines.push(`  ${baseType} ${varName}[] = {10, 20, 30, 40};`);
+        args.push(varName);
+        lastArrayLen = 4;
+        continue;
+      }
+      const body = findStructBody(baseType, sources);
+      if (body) {
+        const scalar = firstScalarField(body);
+        const hasNext = /\*\s*next\b/.test(body);
+        const hasPrev = /\*\s*prev\b/.test(body);
+        const hasLeft = /\*\s*left\b/.test(body);
+        const hasRight = /\*\s*right\b/.test(body);
+        const n0 = `${varName}_0`;
+        const n1 = `${varName}_1`;
+        const n2 = `${varName}_2`;
+        setupLines.push(`  ${baseType}* ${n0} = (${baseType}*)calloc(1, sizeof(${baseType}));`);
+        if (hasNext || (hasLeft && hasRight)) {
+          setupLines.push(`  ${baseType}* ${n1} = (${baseType}*)calloc(1, sizeof(${baseType}));`);
+          setupLines.push(`  ${baseType}* ${n2} = (${baseType}*)calloc(1, sizeof(${baseType}));`);
+          if (scalar) {
+            if (hasNext) {
+              setupLines.push(`  ${n0}->${scalar} = 10; ${n1}->${scalar} = 20; ${n2}->${scalar} = 30;`);
+            } else {
+              setupLines.push(`  ${n0}->${scalar} = 20; ${n1}->${scalar} = 10; ${n2}->${scalar} = 30;`);
+            }
+          }
+          if (hasNext) {
+            setupLines.push(`  ${n0}->next = ${n1}; ${n1}->next = ${n2}; ${n2}->next = NULL;`);
+            if (hasPrev) setupLines.push(`  ${n1}->prev = ${n0}; ${n2}->prev = ${n1};`);
+          } else if (hasLeft && hasRight) {
+            setupLines.push(`  ${n0}->left = ${n1}; ${n0}->right = ${n2};`);
+          }
+        } else if (scalar) {
+          setupLines.push(`  ${n0}->${scalar} = 10;`);
+        }
+        args.push(n0);
+        continue;
+      }
+      setupLines.push(`  ${baseType}* ${varName} = (${baseType}*)calloc(1, sizeof(${baseType}));`);
+      args.push(varName);
+      continue;
+    }
+
+    // Scalar parameter like `int n`, `int key`, `double x`
+    const scalarMatch = /^(?:const\s+)?([A-Za-z_][\w\s]*?)\s+([A-Za-z_]\w*)$/.exec(param);
+    if (scalarMatch) {
+      const baseType = scalarMatch[1].trim();
+      const paramName = scalarMatch[2];
+      if (/char$/.test(baseType)) {
+        args.push("'a'");
+      } else if (lastArrayLen !== null && /^(n|len|size|count)$/i.test(paramName)) {
+        args.push(String(lastArrayLen));
+      } else {
+        args.push('3');
+      }
+      continue;
+    }
+
+    return null;
+  }
+  for (const { line, varName, value, output } of strings) {
+    setupLines[line] = `  ${stringBuffer(varName, value, output, inputStrings, (text) => JSON.stringify(text))}`;
+  }
+  return { setupLines, args };
+}
+
+function heuristicHarness(snippet: string, definitions: string): SynthesizedHarness | null {
+  const trimmed = snippet.trim();
+  if (!trimmed) return null;
+  // Detect a function definition like `Node* sum_list(Node* head) { ... }`
+  const fnMatch = /^\s*([A-Za-z_][\w\s*]*?)\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*\{/.exec(trimmed);
+  if (fnMatch) {
+    const fnName = fnMatch[2];
+    const paramsRaw = fnMatch[3].trim();
+    if (!paramsRaw || paramsRaw === 'void') {
+      return { mode: 'helper_driver', preamble: '', driver: `int main(void) {\n  ${fnName}();\n  return 0;\n}` };
+    }
+    const built = buildArgSetup(paramsRaw, `${definitions}\n${snippet}`);
+    if (built) {
+      return {
+        mode: 'helper_driver',
+        preamble: '',
+        driver: ['int main(void) {', ...built.setupLines, `  ${fnName}(${built.args.join(', ')});`, '  return 0;', '}'].join('\n'),
+      };
+    }
+    return null;
+  }
+  // Bare statements (no top-level function signature) wrapped inside main().
+  return { mode: 'wrap_in_main', preamble: '', driver: 'return 0;' };
+}
+
+/**
+ * Generates a minimal compilable C11 main() driver for a standalone or uncompilable C snippet.
+ * Falls back to a lightweight heuristic when Gemini is unavailable.
+ */
+export async function synthesizeSelectionHarness(options: {
+  definitions: string;
+  snippet: string;
+  fullCode: string;
+}): Promise<SynthesizedHarness | null> {
+  if (!geminiKey()) return heuristicHarness(options.snippet, options.definitions);
+
+  const prompt = [
+    'Extracted includes and type definitions:',
+    options.definitions.slice(0, 4_000) || '(none)',
+    '',
+    'Selected C snippet:',
+    options.snippet.slice(0, 4_000),
+    '',
+    'Surrounding file context (reference only):',
+    options.fullCode.slice(0, 4_000),
+  ].join('\n');
+
+  const raw = await generateText({
+    system: HARNESS_SYSTEM,
+    turns: [{ role: 'user', text: prompt }],
+    maxTokens: 1_200,
+    temperature: 0.2,
+    json: HARNESS_SCHEMA,
+    timeoutMs: 12_000,
+  });
+
+  if (!raw) return heuristicHarness(options.snippet, options.definitions);
+  try {
+    const parsed = JSON.parse(raw) as Partial<SynthesizedHarness>;
+    if (parsed.mode !== 'helper_driver' && parsed.mode !== 'wrap_in_main') {
+      return heuristicHarness(options.snippet, options.definitions);
+    }
+    let driver = typeof parsed.driver === 'string' && parsed.driver.trim() ? parsed.driver : 'return 0;';
+    if (parsed.mode === 'helper_driver' && !/\bmain\s*\(/.test(driver)) {
+      driver = `int main(void) {\n${driver}\n  return 0;\n}`;
+    }
+    return {
+      mode: parsed.mode,
+      preamble: typeof parsed.preamble === 'string' ? parsed.preamble : '',
+      driver,
+    };
+  } catch {
+    return heuristicHarness(options.snippet, options.definitions);
+  }
 }

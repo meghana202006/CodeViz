@@ -7,7 +7,7 @@
  *    "frames":[{"fn":"main","line":16,"vars":[{"n":"head","t":"Node *","a":"0x7ffcfff8","v":"0x8000","k":7}]}],
  *    "heap":[{"a":"0x8000","size":16,"line":10,"freed":0,"type":"struct Node","count":1,
  *             "fields":[{"n":"data","v":"10","p":0,"a":"0x8000","t":"int"}, ...]}]}
- *   {"crash":"SIGSEGV","line":22}      on a fatal signal
+ *   {"crash":"SIGSEGV","line":22,"ub":""}  on a fatal signal (ub: what the line was doing wrong, if known)
  *   {"limit":"steps"}                  when the step budget runs out
  *   {"error":"double_free","line":25}  misuse of the allocator (the call is ignored)
  *
@@ -62,6 +62,8 @@ typedef struct {
   /* The value this call is returning (set by __cc_ret_value just before the frame pops). */
   char ret[64];
   int has_ret;
+  /* Undefined behaviour seen while running pending_line (a read of uninitialized or freed memory). */
+  char ub[160];
 } Frame;
 
 typedef struct { const void *p; int tid; } Work;
@@ -85,6 +87,8 @@ static const char *pending_tag;
 /* Return value of the frame being popped, written into its "return" snapshot. */
 static const char *pending_ret;
 static char pending_error[96];
+/* UB warning for the line the next snapshot shows. */
+static char pending_ub[160];
 
 /* ------------------------------------------------------------ helpers */
 
@@ -408,6 +412,7 @@ static void snapshot(int line, int kind, const char *event) {
   if (pending_tag) { fputs(",\"tag\":", trace); jstr(pending_tag); pending_tag = NULL; }
   if (pending_ret) { fputs(",\"ret\":", trace); jstr(pending_ret); pending_ret = NULL; }
   if (pending_error[0]) { fputs(",\"error\":", trace); jstr(pending_error); pending_error[0] = 0; }
+  if (pending_ub[0]) { fputs(",\"ub\":", trace); jstr(pending_ub); pending_ub[0] = 0; }
 
   fputs(",\"frames\":[", trace);
   int wrote_frame = 0;
@@ -483,7 +488,9 @@ static void on_signal(int sig) {
   const char *name = sig == SIGSEGV ? "SIGSEGV" : sig == SIGFPE ? "SIGFPE" : sig == SIGABRT ? "SIGABRT" : sig == SIGILL ? "SIGILL" : "SIGNAL";
   int line = nframes ? frames[nframes - 1].pending_line : last_line;
   if (trace) {
-    fprintf(trace, "{\"crash\":\"%s\",\"line\":%d}\n", name, line);
+    fprintf(trace, "{\"crash\":\"%s\",\"line\":%d,\"ub\":", name, line);
+    jstr(nframes ? frames[nframes - 1].ub : "");
+    fputs("}\n", trace);
     fflush(trace);
   }
   fflush(stdout);
@@ -532,6 +539,7 @@ int __cc_enter(const char *fn, int line) {
   f->started = 0;
   f->has_ret = 0;
   f->ret[0] = 0;
+  f->ub[0] = 0;
   f->local_base = nlocals;
   f->vbase = 0x7ffd0000ULL - (unsigned long long)nframes * 0x200ULL;
   nframes++;
@@ -544,6 +552,7 @@ void __cc_leave(int *token) {
   Frame *f = &frames[nframes - 1];
   if (f->started) {
     if (f->has_ret) pending_ret = f->ret;
+    if (f->ub[0]) { memcpy(pending_ub, f->ub, sizeof pending_ub); f->ub[0] = 0; }
     snapshot(f->pending_line, f->pending_kind, "return");
     pending_ret = NULL;
   }
@@ -597,6 +606,7 @@ int __cc_step(int line, int kind) {
     f->started = 1;
     snapshot(f->decl_line, CC_STMT, "call");
   } else {
+    if (f->ub[0]) { memcpy(pending_ub, f->ub, sizeof pending_ub); f->ub[0] = 0; }
     snapshot(f->pending_line, f->pending_kind, event_for(f->pending_kind));
   }
   f->pending_line = line;
@@ -664,6 +674,83 @@ int __cc_global(const char *name, void *addr, int type) {
 }
 
 void __cc_checkpoint(const char *tag) { pending_tag = tag; }
+
+/*
+ * The statement about to run reads `label` (size bytes at addr). Never fatal: notes undefined
+ * behaviour for this line when the bytes were never written (a local declared without a value,
+ * malloc'd memory still holding the fill pattern) or belong to a freed block.
+ */
+int __cc_read(const void *addr, size_t size, const char *label) {
+  if (!nframes || !addr) return 0;
+  Frame *f = &frames[nframes - 1];
+  if (f->ub[0]) return 0;
+  Local *l = local_of(addr);
+  if (l) {
+    const cc_type *t = T(l->type);
+    /* Only exact when the whole variable fits the change snapshot. */
+    if (l->frame < 0 || !t || !t->size || t->size > l->snaplen) return 0;
+    if (l->uninit && memcmp(l->addr, l->snap, l->snaplen) != 0) l->uninit = 0;
+    if (l->uninit) snprintf(f->ub, sizeof f->ub, "Reading uninitialized variable '%s'", label);
+    return 0;
+  }
+  Block *b = block_of(addr);
+  if (!b) return 0;
+  const unsigned char *p = (const unsigned char *)addr;
+  if (b->freed) { snprintf(f->ub, sizeof f->ub, "Reading freed memory '%s'", label); return 0; }
+  if (size && p + size <= b->real + b->size && all_pattern(p, size))
+    snprintf(f->ub, sizeof f->ub, "Reading uninitialized heap memory '%s'", label);
+  return 0;
+}
+
+/* Addresses this low are NULL plus a field offset. */
+static int near_null(const void *p) { return (size_t)p < 4096; }
+
+/*
+ * The statement about to run uses `label[index]`. Never fatal: notes an index outside the array.
+ * `extent` is the array's size in bytes when the compiler knows it; 0 means `base` is a pointer, whose
+ * block or variable is looked up. `slack` is 1 for `&a[n]`, which may point one past the end.
+ */
+int __cc_bounds(const void *base, long long index, size_t elem, size_t extent, int slack, const char *label) {
+  if (!nframes || !elem) return 0;
+  Frame *f = &frames[nframes - 1];
+  if (f->ub[0]) return 0;
+  long long low = 0, count;
+  if (extent) {
+    count = (long long)(extent / elem);
+  } else {
+    const unsigned char *p = (const unsigned char *)base, *start;
+    size_t size;
+    if (near_null(base)) { snprintf(f->ub, sizeof f->ub, "Following the NULL pointer '%s'", label); return 0; }
+    Block *b = block_of(base);
+    if (b) { start = b->real; size = b->size; }
+    else {
+      Local *l = local_of(base);
+      const cc_type *t = l ? T(l->type) : NULL;
+      if (!t || !t->size) return 0;
+      start = l->addr;
+      size = t->size;
+    }
+    low = -(long long)((size_t)(p - start) / elem);
+    count = (long long)((size - (size_t)(p - start)) / elem);
+  }
+  if (index < low || index >= count + slack)
+    snprintf(f->ub, sizeof f->ub, "Index %lld is outside the array '%s' (valid: %lld to %lld)", index, label, low, count - 1);
+  return 0;
+}
+
+/* The statement about to follow `label` (`label->x`, `*label`): notes a NULL pointer, or (freed = 1) a freed block. */
+int __cc_deref(const void *ptr, int freed, const char *label) {
+  if (!nframes) return 0;
+  Frame *f = &frames[nframes - 1];
+  if (f->ub[0]) return 0;
+  if (!freed) {
+    if (near_null(ptr)) snprintf(f->ub, sizeof f->ub, "Following the NULL pointer '%s'", label);
+    return 0;
+  }
+  Block *b = block_of(ptr);
+  if (b && b->freed) snprintf(f->ub, sizeof f->ub, "Using freed memory through '%s'", label);
+  return 0;
+}
 
 /* ------------------------------------------------------------ interactive input */
 
